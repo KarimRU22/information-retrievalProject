@@ -1,0 +1,26 @@
+# MPD dataset: academic/non-commercial use only — never commit to a public repo
+data/
+**/data/raw/
+**/data/sample/
+**/data/processed/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+arama/
+*.egg-info/
+
+# env / secrets
+.env
+*.key
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# large/generated
+*.pkl
