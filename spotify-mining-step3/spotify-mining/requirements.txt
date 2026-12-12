@@ -5,3 +5,4 @@ matplotlib>=3.7
 psutil>=5.9
 streamlit>=1.30
 smolagents>=1.0
+litellm>=1.0
