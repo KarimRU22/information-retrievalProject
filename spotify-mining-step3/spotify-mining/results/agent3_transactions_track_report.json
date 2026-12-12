@@ -1,0 +1,19 @@
+{
+  "level": "track",
+  "train": {
+    "level": "track",
+    "transactions": 16000,
+    "unique_items": 227960,
+    "avg_items": 65.74,
+    "median_items": 49.0,
+    "max_items": 250
+  },
+  "test": {
+    "level": "track",
+    "transactions": 4000,
+    "unique_items": 93365,
+    "avg_items": 64.71,
+    "median_items": 48.0,
+    "max_items": 249
+  }
+}

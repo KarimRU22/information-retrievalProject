@@ -1,0 +1,39 @@
+{
+  "level": "artist",
+  "min_support": 0.05,
+  "min_confidence": 0.3,
+  "min_lift": 1.0,
+  "per_algorithm": {
+    "apriori": {
+      "algorithm": "apriori",
+      "min_support": 0.05,
+      "transactions": 16097,
+      "frequent_itemsets": 80,
+      "max_itemset_size": 2,
+      "runtime_s": 6.433,
+      "peak_memory_mb": 30.4,
+      "rules_found": 32
+    },
+    "fpgrowth": {
+      "algorithm": "fpgrowth",
+      "min_support": 0.05,
+      "transactions": 16097,
+      "frequent_itemsets": 80,
+      "max_itemset_size": 2,
+      "runtime_s": 13.729,
+      "peak_memory_mb": 173.2,
+      "rules_found": 32
+    },
+    "eclat": {
+      "algorithm": "eclat",
+      "min_support": 0.05,
+      "transactions": 16097,
+      "frequent_itemsets": 80,
+      "max_itemset_size": 2,
+      "runtime_s": 2.456,
+      "peak_memory_mb": 31.2,
+      "rules_found": 32
+    }
+  },
+  "same_itemsets_all_three": true
+}

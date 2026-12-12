@@ -1,0 +1,11 @@
+{
+  "rows_before": 1328448,
+  "rows_after": 1310676,
+  "missing_id_rows": 0,
+  "duplicate_track_rows": 17772,
+  "empty_or_invalid_playlists": 0,
+  "playlists_after": 20000,
+  "train_playlists": 17000,
+  "test_playlists": 3000,
+  "test_fraction": 0.15
+}

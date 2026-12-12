@@ -1,0 +1,19 @@
+{
+  "level": "artist",
+  "train": {
+    "level": "artist",
+    "transactions": 17000,
+    "unique_items": 46546,
+    "avg_items": 38.03,
+    "median_items": 29.0,
+    "max_items": 224
+  },
+  "test": {
+    "level": "artist",
+    "transactions": 3000,
+    "unique_items": 18417,
+    "avg_items": 37.55,
+    "median_items": 29.0,
+    "max_items": 193
+  }
+}

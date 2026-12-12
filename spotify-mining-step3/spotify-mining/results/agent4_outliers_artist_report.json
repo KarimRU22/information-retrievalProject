@@ -1,0 +1,16 @@
+{
+  "q1": 16.0,
+  "q3": 51.0,
+  "iqr": 35.0,
+  "length_bounds": [
+    1.0,
+    103.5
+  ],
+  "playlists_before": 17000,
+  "length_outliers_removed": 749,
+  "rare_items_removed": 32469,
+  "items_kept": 9925,
+  "playlists_after": 16097,
+  "test_playlists_before": 3000,
+  "test_playlists_after_vocab_restriction": 2966
+}

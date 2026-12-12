@@ -1,0 +1,39 @@
+{
+  "level": "track",
+  "min_support": 0.01,
+  "min_confidence": 0.8,
+  "min_lift": 3,
+  "per_algorithm": {
+    "apriori": {
+      "algorithm": "apriori",
+      "min_support": 0.01,
+      "transactions": 14907,
+      "frequent_itemsets": 721,
+      "max_itemset_size": 3,
+      "runtime_s": 37.147,
+      "peak_memory_mb": 66.4,
+      "rules_found": 2
+    },
+    "fpgrowth": {
+      "algorithm": "fpgrowth",
+      "min_support": 0.01,
+      "transactions": 14907,
+      "frequent_itemsets": 721,
+      "max_itemset_size": 3,
+      "runtime_s": 47.748,
+      "peak_memory_mb": 455.2,
+      "rules_found": 2
+    },
+    "eclat": {
+      "algorithm": "eclat",
+      "min_support": 0.01,
+      "transactions": 14907,
+      "frequent_itemsets": 721,
+      "max_itemset_size": 3,
+      "runtime_s": 8.045,
+      "peak_memory_mb": 45.4,
+      "rules_found": 2
+    }
+  },
+  "same_itemsets_all_three": true
+}

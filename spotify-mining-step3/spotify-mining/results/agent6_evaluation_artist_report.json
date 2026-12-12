@@ -1,0 +1,381 @@
+{
+  "level": "artist",
+  "test_playlists": 2966,
+  "per_algorithm": {
+    "apriori": {
+      "total_rules": 32,
+      "top_rules_validated": [
+        {
+          "antecedents": [
+            "spotify:artist:2YZyLoL8N0Wb9xBt1NhZWg"
+          ],
+          "consequents": [
+            "spotify:artist:1RyvyyTE3xzB2ZywiAwp0i"
+          ],
+          "train_confidence": 0.4679144385026738,
+          "train_lift": 4.9749132870393264,
+          "holdout_playlists_matching_antecedent": 353,
+          "holdout_validation_rate": 0.4447592067988669
+        },
+        {
+          "antecedents": [
+            "spotify:artist:1RyvyyTE3xzB2ZywiAwp0i"
+          ],
+          "consequents": [
+            "spotify:artist:2YZyLoL8N0Wb9xBt1NhZWg"
+          ],
+          "train_confidence": 0.5779392338177014,
+          "train_lift": 4.974913287039326,
+          "holdout_playlists_matching_antecedent": 266,
+          "holdout_validation_rate": 0.5902255639097744
+        },
+        {
+          "antecedents": [
+            "spotify:artist:2YZyLoL8N0Wb9xBt1NhZWg"
+          ],
+          "consequents": [
+            "spotify:artist:0c173mlxpT3dSFRgMO8XPh"
+          ],
+          "train_confidence": 0.4540106951871658,
+          "train_lift": 4.751762132917951,
+          "holdout_playlists_matching_antecedent": 353,
+          "holdout_validation_rate": 0.45892351274787535
+        },
+        {
+          "antecedents": [
+            "spotify:artist:0c173mlxpT3dSFRgMO8XPh"
+          ],
+          "consequents": [
+            "spotify:artist:2YZyLoL8N0Wb9xBt1NhZWg"
+          ],
+          "train_confidence": 0.5520156046814044,
+          "train_lift": 4.75176213291795,
+          "holdout_playlists_matching_antecedent": 280,
+          "holdout_validation_rate": 0.5785714285714286
+        },
+        {
+          "antecedents": [
+            "spotify:artist:6oMuImdp5ZcFhWP0ESe6mG"
+          ],
+          "consequents": [
+            "spotify:artist:3TVXtAsR1Inumwj472S9r4"
+          ],
+          "train_confidence": 0.7890691716481639,
+          "train_lift": 3.996742119578507,
+          "holdout_playlists_matching_antecedent": 210,
+          "holdout_validation_rate": 0.7571428571428571
+        },
+        {
+          "antecedents": [
+            "spotify:artist:0Y5tJX1MQlPlqiwlOH1tJY"
+          ],
+          "consequents": [
+            "spotify:artist:3TVXtAsR1Inumwj472S9r4"
+          ],
+          "train_confidence": 0.7837078651685393,
+          "train_lift": 3.9695863768464372,
+          "holdout_playlists_matching_antecedent": 195,
+          "holdout_validation_rate": 0.7897435897435897
+        },
+        {
+          "antecedents": [
+            "spotify:artist:3TVXtAsR1Inumwj472S9r4"
+          ],
+          "consequents": [
+            "spotify:artist:1RyvyyTE3xzB2ZywiAwp0i"
+          ],
+          "train_confidence": 0.3722466960352423,
+          "train_lift": 3.957764244438108,
+          "holdout_playlists_matching_antecedent": 590,
+          "holdout_validation_rate": 0.3644067796610169
+        },
+        {
+          "antecedents": [
+            "spotify:artist:1RyvyyTE3xzB2ZywiAwp0i"
+          ],
+          "consequents": [
+            "spotify:artist:3TVXtAsR1Inumwj472S9r4"
+          ],
+          "train_confidence": 0.7813738441215323,
+          "train_lift": 3.9577642444381076,
+          "holdout_playlists_matching_antecedent": 266,
+          "holdout_validation_rate": 0.8082706766917294
+        },
+        {
+          "antecedents": [
+            "spotify:artist:6vWDO969PvNqNYHIOW5v0m"
+          ],
+          "consequents": [
+            "spotify:artist:5pKCCKE2ajJHZ9KAiaK11H"
+          ],
+          "train_confidence": 0.5578595317725753,
+          "train_lift": 3.9093882816469936,
+          "holdout_playlists_matching_antecedent": 284,
+          "holdout_validation_rate": 0.5563380281690141
+        },
+        {
+          "antecedents": [
+            "spotify:artist:5pKCCKE2ajJHZ9KAiaK11H"
+          ],
+          "consequents": [
+            "spotify:artist:6vWDO969PvNqNYHIOW5v0m"
+          ],
+          "train_confidence": 0.3630822812363953,
+          "train_lift": 3.909388281646993,
+          "holdout_playlists_matching_antecedent": 441,
+          "holdout_validation_rate": 0.35827664399092973
+        }
+      ]
+    },
+    "fpgrowth": {
+      "total_rules": 32,
+      "top_rules_validated": [
+        {
+          "antecedents": [
+            "spotify:artist:2YZyLoL8N0Wb9xBt1NhZWg"
+          ],
+          "consequents": [
+            "spotify:artist:1RyvyyTE3xzB2ZywiAwp0i"
+          ],
+          "train_confidence": 0.4679144385026738,
+          "train_lift": 4.9749132870393264,
+          "holdout_playlists_matching_antecedent": 353,
+          "holdout_validation_rate": 0.4447592067988669
+        },
+        {
+          "antecedents": [
+            "spotify:artist:1RyvyyTE3xzB2ZywiAwp0i"
+          ],
+          "consequents": [
+            "spotify:artist:2YZyLoL8N0Wb9xBt1NhZWg"
+          ],
+          "train_confidence": 0.5779392338177014,
+          "train_lift": 4.974913287039326,
+          "holdout_playlists_matching_antecedent": 266,
+          "holdout_validation_rate": 0.5902255639097744
+        },
+        {
+          "antecedents": [
+            "spotify:artist:2YZyLoL8N0Wb9xBt1NhZWg"
+          ],
+          "consequents": [
+            "spotify:artist:0c173mlxpT3dSFRgMO8XPh"
+          ],
+          "train_confidence": 0.4540106951871658,
+          "train_lift": 4.751762132917951,
+          "holdout_playlists_matching_antecedent": 353,
+          "holdout_validation_rate": 0.45892351274787535
+        },
+        {
+          "antecedents": [
+            "spotify:artist:0c173mlxpT3dSFRgMO8XPh"
+          ],
+          "consequents": [
+            "spotify:artist:2YZyLoL8N0Wb9xBt1NhZWg"
+          ],
+          "train_confidence": 0.5520156046814044,
+          "train_lift": 4.75176213291795,
+          "holdout_playlists_matching_antecedent": 280,
+          "holdout_validation_rate": 0.5785714285714286
+        },
+        {
+          "antecedents": [
+            "spotify:artist:6oMuImdp5ZcFhWP0ESe6mG"
+          ],
+          "consequents": [
+            "spotify:artist:3TVXtAsR1Inumwj472S9r4"
+          ],
+          "train_confidence": 0.7890691716481639,
+          "train_lift": 3.996742119578507,
+          "holdout_playlists_matching_antecedent": 210,
+          "holdout_validation_rate": 0.7571428571428571
+        },
+        {
+          "antecedents": [
+            "spotify:artist:0Y5tJX1MQlPlqiwlOH1tJY"
+          ],
+          "consequents": [
+            "spotify:artist:3TVXtAsR1Inumwj472S9r4"
+          ],
+          "train_confidence": 0.7837078651685393,
+          "train_lift": 3.9695863768464372,
+          "holdout_playlists_matching_antecedent": 195,
+          "holdout_validation_rate": 0.7897435897435897
+        },
+        {
+          "antecedents": [
+            "spotify:artist:3TVXtAsR1Inumwj472S9r4"
+          ],
+          "consequents": [
+            "spotify:artist:1RyvyyTE3xzB2ZywiAwp0i"
+          ],
+          "train_confidence": 0.3722466960352423,
+          "train_lift": 3.957764244438108,
+          "holdout_playlists_matching_antecedent": 590,
+          "holdout_validation_rate": 0.3644067796610169
+        },
+        {
+          "antecedents": [
+            "spotify:artist:1RyvyyTE3xzB2ZywiAwp0i"
+          ],
+          "consequents": [
+            "spotify:artist:3TVXtAsR1Inumwj472S9r4"
+          ],
+          "train_confidence": 0.7813738441215323,
+          "train_lift": 3.9577642444381076,
+          "holdout_playlists_matching_antecedent": 266,
+          "holdout_validation_rate": 0.8082706766917294
+        },
+        {
+          "antecedents": [
+            "spotify:artist:6vWDO969PvNqNYHIOW5v0m"
+          ],
+          "consequents": [
+            "spotify:artist:5pKCCKE2ajJHZ9KAiaK11H"
+          ],
+          "train_confidence": 0.5578595317725753,
+          "train_lift": 3.9093882816469936,
+          "holdout_playlists_matching_antecedent": 284,
+          "holdout_validation_rate": 0.5563380281690141
+        },
+        {
+          "antecedents": [
+            "spotify:artist:5pKCCKE2ajJHZ9KAiaK11H"
+          ],
+          "consequents": [
+            "spotify:artist:6vWDO969PvNqNYHIOW5v0m"
+          ],
+          "train_confidence": 0.3630822812363953,
+          "train_lift": 3.909388281646993,
+          "holdout_playlists_matching_antecedent": 441,
+          "holdout_validation_rate": 0.35827664399092973
+        }
+      ]
+    },
+    "eclat": {
+      "total_rules": 32,
+      "top_rules_validated": [
+        {
+          "antecedents": [
+            "spotify:artist:2YZyLoL8N0Wb9xBt1NhZWg"
+          ],
+          "consequents": [
+            "spotify:artist:1RyvyyTE3xzB2ZywiAwp0i"
+          ],
+          "train_confidence": 0.4679144385026738,
+          "train_lift": 4.9749132870393264,
+          "holdout_playlists_matching_antecedent": 353,
+          "holdout_validation_rate": 0.4447592067988669
+        },
+        {
+          "antecedents": [
+            "spotify:artist:1RyvyyTE3xzB2ZywiAwp0i"
+          ],
+          "consequents": [
+            "spotify:artist:2YZyLoL8N0Wb9xBt1NhZWg"
+          ],
+          "train_confidence": 0.5779392338177014,
+          "train_lift": 4.974913287039326,
+          "holdout_playlists_matching_antecedent": 266,
+          "holdout_validation_rate": 0.5902255639097744
+        },
+        {
+          "antecedents": [
+            "spotify:artist:2YZyLoL8N0Wb9xBt1NhZWg"
+          ],
+          "consequents": [
+            "spotify:artist:0c173mlxpT3dSFRgMO8XPh"
+          ],
+          "train_confidence": 0.4540106951871658,
+          "train_lift": 4.751762132917951,
+          "holdout_playlists_matching_antecedent": 353,
+          "holdout_validation_rate": 0.45892351274787535
+        },
+        {
+          "antecedents": [
+            "spotify:artist:0c173mlxpT3dSFRgMO8XPh"
+          ],
+          "consequents": [
+            "spotify:artist:2YZyLoL8N0Wb9xBt1NhZWg"
+          ],
+          "train_confidence": 0.5520156046814044,
+          "train_lift": 4.75176213291795,
+          "holdout_playlists_matching_antecedent": 280,
+          "holdout_validation_rate": 0.5785714285714286
+        },
+        {
+          "antecedents": [
+            "spotify:artist:6oMuImdp5ZcFhWP0ESe6mG"
+          ],
+          "consequents": [
+            "spotify:artist:3TVXtAsR1Inumwj472S9r4"
+          ],
+          "train_confidence": 0.7890691716481639,
+          "train_lift": 3.996742119578507,
+          "holdout_playlists_matching_antecedent": 210,
+          "holdout_validation_rate": 0.7571428571428571
+        },
+        {
+          "antecedents": [
+            "spotify:artist:0Y5tJX1MQlPlqiwlOH1tJY"
+          ],
+          "consequents": [
+            "spotify:artist:3TVXtAsR1Inumwj472S9r4"
+          ],
+          "train_confidence": 0.7837078651685393,
+          "train_lift": 3.9695863768464372,
+          "holdout_playlists_matching_antecedent": 195,
+          "holdout_validation_rate": 0.7897435897435897
+        },
+        {
+          "antecedents": [
+            "spotify:artist:3TVXtAsR1Inumwj472S9r4"
+          ],
+          "consequents": [
+            "spotify:artist:1RyvyyTE3xzB2ZywiAwp0i"
+          ],
+          "train_confidence": 0.3722466960352423,
+          "train_lift": 3.957764244438108,
+          "holdout_playlists_matching_antecedent": 590,
+          "holdout_validation_rate": 0.3644067796610169
+        },
+        {
+          "antecedents": [
+            "spotify:artist:1RyvyyTE3xzB2ZywiAwp0i"
+          ],
+          "consequents": [
+            "spotify:artist:3TVXtAsR1Inumwj472S9r4"
+          ],
+          "train_confidence": 0.7813738441215323,
+          "train_lift": 3.9577642444381076,
+          "holdout_playlists_matching_antecedent": 266,
+          "holdout_validation_rate": 0.8082706766917294
+        },
+        {
+          "antecedents": [
+            "spotify:artist:6vWDO969PvNqNYHIOW5v0m"
+          ],
+          "consequents": [
+            "spotify:artist:5pKCCKE2ajJHZ9KAiaK11H"
+          ],
+          "train_confidence": 0.5578595317725753,
+          "train_lift": 3.9093882816469936,
+          "holdout_playlists_matching_antecedent": 284,
+          "holdout_validation_rate": 0.5563380281690141
+        },
+        {
+          "antecedents": [
+            "spotify:artist:5pKCCKE2ajJHZ9KAiaK11H"
+          ],
+          "consequents": [
+            "spotify:artist:6vWDO969PvNqNYHIOW5v0m"
+          ],
+          "train_confidence": 0.3630822812363953,
+          "train_lift": 3.909388281646993,
+          "holdout_playlists_matching_antecedent": 441,
+          "holdout_validation_rate": 0.35827664399092973
+        }
+      ]
+    }
+  }
+}

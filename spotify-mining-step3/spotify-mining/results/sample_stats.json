@@ -1,0 +1,33 @@
+{
+  "seed": 42,
+  "slices_used": [
+    "mpd.slice.101000-101999.json",
+    "mpd.slice.102000-102999.json",
+    "mpd.slice.109000-109999.json",
+    "mpd.slice.110000-110999.json",
+    "mpd.slice.111000-111999.json",
+    "mpd.slice.114000-114999.json",
+    "mpd.slice.123000-123999.json",
+    "mpd.slice.124000-124999.json",
+    "mpd.slice.125000-125999.json",
+    "mpd.slice.127000-127999.json",
+    "mpd.slice.130000-130999.json",
+    "mpd.slice.148000-148999.json",
+    "mpd.slice.157000-157999.json",
+    "mpd.slice.161000-161999.json",
+    "mpd.slice.163000-163999.json",
+    "mpd.slice.167000-167999.json",
+    "mpd.slice.169000-169999.json",
+    "mpd.slice.172000-172999.json",
+    "mpd.slice.177000-177999.json",
+    "mpd.slice.184000-184999.json"
+  ],
+  "playlists": 20000,
+  "unique_tracks": 263258,
+  "unique_artists": 50402,
+  "track_rows": 1328448,
+  "avg_tracks_per_playlist": 66.42,
+  "median_tracks_per_playlist": 49.0,
+  "min_tracks": 5,
+  "max_tracks": 250
+}

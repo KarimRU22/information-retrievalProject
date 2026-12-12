@@ -1,0 +1,60 @@
+{
+  "transform": {
+    "rows": 1328448,
+    "playlists": 20000,
+    "unique_tracks": 263258,
+    "unique_artists": 50402
+  },
+  "filter": {
+    "rows_before": 1328448,
+    "rows_after": 1310676,
+    "missing_id_rows": 0,
+    "duplicate_track_rows": 17772,
+    "empty_or_invalid_playlists": 0,
+    "playlists_after": 20000
+  },
+  "transactions_track": {
+    "level": "track",
+    "transactions": 20000,
+    "unique_items": 263258,
+    "avg_items": 65.53,
+    "median_items": 49.0,
+    "max_items": 250
+  },
+  "outliers_track": {
+    "q1": 26.0,
+    "q3": 90.0,
+    "iqr": 64.0,
+    "length_bounds": [
+      1.0,
+      186.0
+    ],
+    "playlists_before": 20000,
+    "length_outliers_removed": 889,
+    "rare_items_removed": 202280,
+    "items_kept": 33631,
+    "playlists_after": 18642
+  },
+  "transactions_artist": {
+    "level": "artist",
+    "transactions": 20000,
+    "unique_items": 50402,
+    "avg_items": 37.95,
+    "median_items": 29.0,
+    "max_items": 224
+  },
+  "outliers_artist": {
+    "q1": 16.0,
+    "q3": 51.0,
+    "iqr": 35.0,
+    "length_bounds": [
+      1.0,
+      103.5
+    ],
+    "playlists_before": 20000,
+    "length_outliers_removed": 889,
+    "rare_items_removed": 34969,
+    "items_kept": 11001,
+    "playlists_after": 18951
+  }
+}
