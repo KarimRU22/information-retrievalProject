@@ -11,6 +11,7 @@ import time
 import tracemalloc
 
 import pandas as pd
+from scipy.stats import binomtest
 from mlxtend.frequent_patterns import apriori, association_rules, fpgrowth
 from mlxtend.preprocessing import TransactionEncoder
 
@@ -89,13 +90,53 @@ def mine(transactions, algorithm: str, min_support: float, max_len: int | None =
 def make_rules(freq: pd.DataFrame, n_transactions: int, min_confidence: float = 0.3,
                min_lift: float = 1.0):
     """Association rules A => C with support, confidence, lift."""
+    cols = ["antecedents", "consequents", "support", "confidence", "lift"]
     if len(freq) == 0:
-        return pd.DataFrame()
+        return pd.DataFrame(columns=cols)
     rules = association_rules(freq, num_itemsets=n_transactions,
                               metric="confidence", min_threshold=min_confidence)
     rules = rules[rules["lift"] >= min_lift]
-    return rules[["antecedents", "consequents", "support", "confidence", "lift"]] \
+    return rules[cols] \
         .sort_values("lift", ascending=False).reset_index(drop=True)
+
+
+def evaluate_rules(rules: pd.DataFrame, test_tx: list, top_n: int = 10):
+    """Check the top-n rules (by lift) on unseen hold-out playlists.
+
+    For a rule A => C:  holdout_confidence = P(C | A) on the test playlists,
+    holdout_lift = holdout_confidence / P(C). A one-sided binomial test asks
+    whether P(C | A) is really higher than P(C), i.e. whether the rule
+    still holds on new data (p < 0.05 -> significant)."""
+    test = [set(t) for t in test_tx]
+    n = len(test)
+    out = []
+    for _, r in rules.sort_values("lift", ascending=False).head(top_n).iterrows():
+        a, c = set(r["antecedents"]), set(r["consequents"])
+        covering = [t for t in test if a <= t]
+        hits = sum(1 for t in covering if c <= t)
+        base = sum(1 for t in test if c <= t) / n if n else 0.0
+        conf = hits / len(covering) if covering else None
+        p = (binomtest(hits, len(covering), base, alternative="greater").pvalue
+             if covering and 0 < base < 1 else None)
+        out.append({"antecedents": sorted(a), "consequents": sorted(c),
+                    "train_support": round(float(r["support"]), 4),
+                    "train_confidence": round(float(r["confidence"]), 4),
+                    "train_lift": round(float(r["lift"]), 3),
+                    "holdout_matches": len(covering),
+                    "holdout_confidence": None if conf is None else round(conf, 4),
+                    "holdout_lift": None if conf is None or base == 0 else round(conf / base, 3),
+                    "p_value": None if p is None else float(f"{p:.3g}")})
+    valid = [x for x in out if x["holdout_confidence"] is not None]
+    mean = lambda k: round(sum(x[k] for x in valid) / len(valid), 4) if valid else None
+    summary = {"total_rules": len(rules),
+               "mean_rule_support": round(float(rules["support"].mean()), 4) if len(rules) else None,
+               "mean_rule_confidence": round(float(rules["confidence"].mean()), 4) if len(rules) else None,
+               "mean_rule_lift": round(float(rules["lift"].mean()), 3) if len(rules) else None,
+               "top_rules_checked": len(out),
+               "mean_holdout_confidence": mean("holdout_confidence"),
+               "mean_holdout_lift": mean("holdout_lift"),
+               "significant_rules_p_lt_0.05": sum(1 for x in out if x["p_value"] is not None and x["p_value"] < 0.05)}
+    return summary, out
 
 
 def same_result(a: pd.DataFrame, b: pd.DataFrame) -> bool:

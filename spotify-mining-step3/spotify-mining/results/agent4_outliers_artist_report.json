@@ -1,4 +1,5 @@
 {
+  "method": "IQR rule on playlist length (k=1.5) + items in fewer than 5 playlists",
   "q1": 16.0,
   "q3": 51.0,
   "iqr": 35.0,
@@ -7,10 +8,19 @@
     103.5
   ],
   "playlists_before": 17000,
-  "length_outliers_removed": 749,
-  "rare_items_removed": 32469,
+  "length_outlier_playlists": 749,
+  "rare_items": 32469,
   "items_kept": 9925,
   "playlists_after": 16097,
   "test_playlists_before": 3000,
-  "test_playlists_after_vocab_restriction": 2966
+  "test_playlists_after_vocab_restriction": 2966,
+  "data_changed": true,
+  "tool_runtime_s": 0.507,
+  "user_parameters_used": {
+    "n_playlists": 20000,
+    "level": "artist",
+    "min_support": 0.05,
+    "min_confidence": 0.3,
+    "min_lift": 1.0
+  }
 }

@@ -1,8 +1,9 @@
-"""Streamlit GUI -- three required screens: Dataset Manager, Workflow Runner
-& Agent Monitor, Results & Analysis.
+"""Streamlit GUI -- three screens: Dataset Manager, Workflow Runner & Agent
+Monitor, Results & Analysis.
 
 Run with:  streamlit run app/main.py
 """
+import io
 import json
 import sys
 from pathlib import Path
@@ -13,12 +14,15 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 import config  # noqa: E402
+import plots  # noqa: E402
 import preprocess  # noqa: E402
 
 from controller import controller  # noqa: E402
 
 RESULTS_DIR = config.RESULTS_DIR
-ALGO_COLORS = {"apriori": "#4C72B0", "fpgrowth": "#DD8452", "eclat": "#55A868"}
+PROCESSED_DIR = config.ROOT / "data" / "processed"
+TASK_AGENTS = ["data_transformation_agent", "data_filtering_agent", "feature_extraction_agent",
+               "outlier_detection_agent", "algorithm_execution_agent", "evaluation_agent"]
 
 st.set_page_config(page_title="Mining Spotify Playlists", layout="wide")
 
@@ -29,208 +33,282 @@ def load_json(name: str):
 
 
 def load_pickle(name: str):
-    p = config.ROOT / "data" / "processed" / name
-    if not p.exists():
-        return None
-    return preprocess.load(name)
+    return preprocess.load(name) if (PROCESSED_DIR / name).exists() else None
+
+
+def show_fig(fig, filename: str):
+    """Show a chart and offer it as a PNG download (for the report)."""
+    st.pyplot(fig)
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", dpi=150)
+    st.download_button(f"Download {filename}.png", buf.getvalue(), f"{filename}.png", "image/png",
+                       key=f"dl_{filename}")
+    plt.close(fig)
 
 
 # ---------------------------------------------------------------- Screen 1
+@st.cache_data
+def load_table(mtime: float):
+    """The clean table made by Agent 1 (cached until the file changes)."""
+    df = preprocess.load("transformed.pkl")
+    playlists = df.groupby("pid").agg(name=("playlist_name", "first"), tracks=("track_uri", "nunique"),
+                                      artists=("artist_uri", "nunique"),
+                                      followers=("num_followers", "first")).reset_index()
+    top_artists = df.groupby("artist_name")["pid"].nunique().sort_values(ascending=False).head(15)
+    features = pd.DataFrame({"type": df.dtypes.astype(str), "missing": df.isna().sum(),
+                             "unique_values": df.nunique()})
+    return df, playlists, top_artists, features
+
+
 def screen_dataset_manager():
     st.header("📊 Dataset Manager")
-    stats = load_json("sample_stats.json")
-    prep = load_json("preprocess_report.json")
-
-    if not stats:
-        st.info("No sample yet. Start a workflow on the **Workflow Runner** screen "
-                 "(Agent 1 creates the sample), then come back here.")
+    path = PROCESSED_DIR / "transformed.pkl"
+    if not path.exists():
+        st.info("No data yet. Start a workflow on the **Workflow Runner** screen "
+                "(Agent 1 samples and transforms the data), then come back here.")
         return
+    df, playlists, top_artists, features = load_table(path.stat().st_mtime)
 
-    c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Playlists sampled", f"{stats['playlists']:,}")
-    c2.metric("Unique tracks", f"{stats['unique_tracks']:,}")
-    c3.metric("Unique artists", f"{stats['unique_artists']:,}")
-    c4.metric("Avg tracks / playlist", stats["avg_tracks_per_playlist"])
+    c = st.columns(5)
+    c[0].metric("Playlists", f"{len(playlists):,}")
+    c[1].metric("Playlist-track rows", f"{len(df):,}")
+    c[2].metric("Unique tracks", f"{df['track_uri'].nunique():,}")
+    c[3].metric("Unique artists", f"{df['artist_uri'].nunique():,}")
+    c[4].metric("Avg tracks / playlist", f"{playlists['tracks'].mean():.1f}")
 
-    if prep:
-        st.subheader("Preprocessing summary")
-        rows = []
-        for level in ("track", "artist"):
-            tx_key, out_key = f"transactions_{level}", f"outliers_{level}"
-            if tx_key in prep and out_key in prep:
-                rows.append({
-                    "level": level,
-                    "unique_items": prep[tx_key]["unique_items"],
-                    "avg_items/playlist": prep[tx_key]["avg_items"],
-                    "playlists_before_outliers": prep[out_key]["playlists_before"],
-                    "playlists_after_outliers": prep[out_key]["playlists_after"],
-                    "items_kept": prep[out_key]["items_kept"],
-                })
-        if rows:
-            st.dataframe(pd.DataFrame(rows), width='stretch')
+    left, right = st.columns(2)
+    with left:
+        st.subheader("Features")
+        st.dataframe(features, width="stretch")
+    with right:
+        st.subheader("Preprocessing reports (Agents 1-4)")
+        for name in ["agent1_transform_report.json", "agent2_filter_report.json",
+                     "agent3_transactions_artist_report.json", "agent4_outliers_artist_report.json",
+                     "agent3_transactions_track_report.json", "agent4_outliers_track_report.json"]:
+            rep = load_json(name)
+            if rep:
+                with st.expander(name.replace("_report.json", "")):
+                    st.json(rep)
 
-    sample_path = config.SAMPLE_DIR / "playlists.jsonl"
-    if sample_path.exists():
-        st.subheader("Explore a sample of playlists")
-        n_show = st.slider("How many playlists to preview", 5, 200, 25)
-        rows = []
-        with sample_path.open(encoding="utf-8") as fh:
-            for i, line in enumerate(fh):
-                if i >= 2000:
-                    break
-                p = json.loads(line)
-                rows.append({"pid": p["pid"], "name": p.get("name"),
-                             "num_tracks": p.get("num_tracks"),
-                             "num_followers": p.get("num_followers")})
-        df = pd.DataFrame(rows)
-        name_filter = st.text_input("Filter by playlist name contains")
-        lo, hi = st.slider("Filter by number of tracks", 0, int(df["num_tracks"].max()),
-                            (0, int(df["num_tracks"].max())))
-        filtered = df[(df["num_tracks"] >= lo) & (df["num_tracks"] <= hi)]
-        if name_filter:
-            filtered = filtered[filtered["name"].astype(str).str.contains(name_filter, case=False, na=False)]
-        st.caption(f"{len(filtered)} of {len(df)} previewed playlists match")
-        st.dataframe(filtered.head(n_show), width='stretch')
-
-        fig, ax = plt.subplots(figsize=(6, 3))
-        ax.hist(df["num_tracks"], bins=30, color=ALGO_COLORS["apriori"])
-        ax.set_xlabel("tracks per playlist")
-        ax.set_ylabel("playlists")
-        ax.set_title("Distribution of playlist length (first 2000 of sample)")
+    st.subheader("Distributions")
+    d1, d2 = st.columns(2)
+    with d1:
+        fig, ax = plt.subplots(figsize=(5, 3))
+        ax.hist(playlists["tracks"], bins=40, color="#4C72B0")
+        ax.set_xlabel("tracks per playlist"); ax.set_ylabel("playlists")
+        ax.set_title("Playlist length")
         st.pyplot(fig)
+    with d2:
+        fig, ax = plt.subplots(figsize=(5, 3))
+        ax.barh(top_artists.index[::-1], top_artists.values[::-1], color="#55A868")
+        ax.set_xlabel("playlists containing the artist"); ax.set_title("Top 15 artists")
+        ax.tick_params(axis="y", labelsize=7)
+        st.pyplot(fig)
+
+    st.subheader("Explore playlists")
+    f1, f2, f3 = st.columns(3)
+    name_filter = f1.text_input("Playlist name contains")
+    artist_filter = f2.text_input("Contains artist")
+    max_len = int(playlists["tracks"].max())
+    lo, hi = f3.slider("Number of tracks", 0, max_len, (0, max_len))
+    view = playlists[(playlists["tracks"] >= lo) & (playlists["tracks"] <= hi)]
+    if name_filter:
+        view = view[view["name"].str.contains(name_filter, case=False, na=False)]
+    if artist_filter:
+        pids = df.loc[df["artist_name"].str.contains(artist_filter, case=False, na=False), "pid"].unique()
+        view = view[view["pid"].isin(pids)]
+    st.caption(f"{len(view):,} of {len(playlists):,} playlists match")
+    st.dataframe(view.head(200), width="stretch", hide_index=True)
+    if len(view):
+        pid = st.selectbox("Show the tracks of playlist (pid)", view["pid"].head(200))
+        st.dataframe(df[df["pid"] == pid][["pos", "track_name", "artist_name"]], width="stretch",
+                     hide_index=True)
 
 
 # ---------------------------------------------------------------- Screen 2
 def screen_workflow_runner():
     st.header("🤖 Workflow Runner & Agent Monitor")
-
     if "event_log" not in st.session_state:
         st.session_state.event_log = []
 
     with st.form("workflow_form"):
         request = st.text_area(
             "Describe the task in natural language",
-            value="Mine association rules from the Spotify playlists and compare "
-                  "Apriori, FP-Growth and Eclat.",
-            height=80,
-        )
-        c1, c2, c3 = st.columns(3)
-        n_playlists = c1.number_input("Sample size (playlists)", 1000, 100000, 20000, step=1000)
+            value="Apply association rule mining to the Spotify playlists. Use Apriori, FP-Growth "
+                  "and Eclat, remove outlier playlists and rare artists, and compare the three algorithms.",
+            height=80)
+        c1, c2, c3, c4, c5 = st.columns(5)
+        n_playlists = c1.number_input("Sample size", 1000, 100000, 20000, step=1000)
         level = c2.selectbox("Item level", ["artist", "track"])
         min_support = c3.number_input("min_support", 0.001, 0.9, 0.05, step=0.01, format="%.3f")
-        c4, c5 = st.columns(2)
         min_confidence = c4.number_input("min_confidence", 0.0, 1.0, 0.3, step=0.05)
         min_lift = c5.number_input("min_lift", 0.0, 10.0, 1.0, step=0.1)
         submitted = st.form_submit_button("Start Workflow", disabled=controller.running)
-
     if submitted and not controller.running:
-        full_request = (
-            f"{request}\n\nUse these exact parameters: sample {n_playlists} playlists, "
-            f"level={level}, min_support={min_support}, min_confidence={min_confidence}, "
-            f"min_lift={min_lift}."
-        )
         st.session_state.event_log = []
-        controller.start(full_request)
+        params = {"n_playlists": int(n_playlists), "level": level, "min_support": float(min_support),
+                  "min_confidence": float(min_confidence), "min_lift": float(min_lift)}
+        controller.start(f"{request}\n\nParameters: sample {n_playlists} playlists, level={level}, "
+                         f"min_support={min_support}, min_confidence={min_confidence}, min_lift={min_lift}.",
+                         params=params)
 
     live_monitor()
 
 
-# Auto-refreshing fragment: redraws only this part of the page every second
-# while the workflow runs, instead of blocking the whole script with
-# time.sleep()+st.rerun() (which can desync the frontend and duplicate output).
+def task_status(events):
+    """Status of each task agent in the current request (events after the last user request)."""
+    start = max((i for i, e in enumerate(events) if e.get("type") == "user_request"), default=0)
+    rows = {a: {"agent": a, "status": "waiting", "runs": 0, "last_duration_s": None, "llm_calls": 0}
+            for a in TASK_AGENTS}
+    for e in events[start:]:
+        if e.get("type") == "task_start":
+            rows[e["to"]].update(status="running", runs=rows[e["to"]]["runs"] + 1)
+        elif e.get("type") == "task_report":
+            rows[e["from"]].update(status=e["status"], last_duration_s=e["duration_s"])
+        elif e.get("type") == "llm_call" and e["agent"] in rows:
+            rows[e["agent"]]["llm_calls"] += 1
+    return pd.DataFrame(rows.values())
+
+
+# Redraws only this part of the page every second while the workflow runs.
 @st.fragment(run_every="1s")
 def live_monitor():
-    for ev in controller.drain_events():
-        st.session_state.event_log.append(ev)
+    st.session_state.event_log.extend(controller.drain_events())
+    events = st.session_state.event_log
 
     if controller.pending_approval:
         st.warning(f"**Main agent asks:** {controller.pending_approval}")
         c1, c2 = st.columns(2)
-        if c1.button("✅ Approve", key=f"approve_{len(st.session_state.event_log)}"):
+        if c1.button("✅ Approve", key=f"approve_{len(events)}"):
             controller.answer_approval(True)
             st.rerun(scope="fragment")
-        if c2.button("❌ Reject", key=f"reject_{len(st.session_state.event_log)}"):
+        if c2.button("❌ Reject", key=f"reject_{len(events)}"):
             controller.answer_approval(False)
             st.rerun(scope="fragment")
 
+    status = task_status(events)
     if controller.running:
-        last_agent = next((e["agent"] for e in reversed(st.session_state.event_log)
-                            if e.get("type") == "llm_call"), "starting up")
-        st.info(f"⏳ Running... current agent: **{last_agent}**")
+        running = status[status["status"] == "running"]["agent"].tolist()
+        st.info(f"⏳ Running... current agent: **{running[0] if running else 'main_agent'}**")
+    done = int((status["status"] == "done").sum())
+    st.progress(done / len(TASK_AGENTS), text=f"{done} of {len(TASK_AGENTS)} task agents finished")
+    st.dataframe(status, width="stretch", hide_index=True)
 
-    st.subheader("Agent messages (main agent ↔ task agents, every LLM call)")
-    log_rows = [e for e in st.session_state.event_log if e.get("type") == "llm_call"]
-    if log_rows:
-        st.dataframe(pd.DataFrame(log_rows)[["agent", "timestamp", "duration_s", "answer"]],
-                     width='stretch', height=300)
+    st.subheader("Messages: user ↔ main agent ↔ task agents")
+    msgs = [e for e in events if e.get("type") not in ("llm_call", "done")]
+    if msgs:
+        st.dataframe(pd.DataFrame(msgs)[["timestamp", "type", "from", "to", "message"]],
+                     width="stretch", height=300, hide_index=True)
     else:
-        st.caption("No agent activity yet.")
+        st.caption("No messages yet.")
+
+    calls = [e for e in events if e.get("type") == "llm_call"]
+    with st.expander(f"LLM calls ({len(calls)})"):
+        if calls:
+            st.dataframe(pd.DataFrame(calls)[["timestamp", "agent", "duration_s", "n_messages_sent",
+                                              "message_sent", "answer"]], width="stretch", hide_index=True)
 
     if controller.result and not controller.running:
         st.subheader("Final report")
         st.success(controller.result["final_answer"])
+        with st.form("follow_up_form"):
+            follow = st.text_input("Follow-up request to the main agent",
+                                   placeholder="e.g. Lower min_support to 0.03 and run only the last two agents again.")
+            if st.form_submit_button("Send follow-up") and follow:
+                controller.start(follow, follow_up=True)
+                st.rerun(scope="fragment")
 
 
 # ---------------------------------------------------------------- Screen 3
+def readable(items, names):
+    return ", ".join(str(names.get(i, i)) for i in items)
+
+
 def screen_results_analysis():
     st.header("📈 Results & Analysis")
     level = st.selectbox("Level", ["artist", "track"], key="results_level")
-
     algo_report = load_json(f"agent5_algorithms_{level}_report.json")
     eval_report = load_json(f"agent6_evaluation_{level}_report.json")
+    names = load_pickle("names.pkl") or {}
 
-    if not algo_report:
-        st.info(f"No results yet for level='{level}'. Run the workflow first.")
-        return
+    if algo_report:
+        st.subheader("Side-by-side comparison of the three algorithms")
+        st.caption(f"level={level}, min_support={algo_report['min_support']}, "
+                   f"min_confidence={algo_report['min_confidence']}, min_lift={algo_report['min_lift']}, "
+                   f"{algo_report.get('transactions', '?')} training playlists, outlier removal applied: "
+                   f"{algo_report.get('outlier_removal_applied', '?')}, same itemsets in all three: "
+                   f"**{algo_report['same_itemsets_all_three']}**")
+        rows = []
+        for algo, s in algo_report["per_algorithm"].items():
+            row = {"algorithm": algo, "runtime_s": s["runtime_s"], "peak_memory_mb": s["peak_memory_mb"],
+                   "frequent_itemsets": s["frequent_itemsets"], "max_itemset_size": s["max_itemset_size"],
+                   "rules": s["rules_found"]}
+            if eval_report and "top_rules" in eval_report:  # current report format
+                e = eval_report["per_algorithm"][algo]
+                row.update({"mean_confidence": e["mean_rule_confidence"], "mean_lift": e["mean_rule_lift"],
+                            "holdout_confidence_top10": e["mean_holdout_confidence"],
+                            "holdout_lift_top10": e["mean_holdout_lift"],
+                            "significant_top10": e["significant_rules_p_lt_0.05"]})
+            rows.append(row)
+        comp = pd.DataFrame(rows).set_index("algorithm")
+        st.dataframe(comp, width="stretch")
+        st.download_button("Export comparison table (CSV)", comp.to_csv().encode(), f"comparison_{level}.csv")
+        show_fig(plots.algo_comparison(algo_report), f"algo_comparison_{level}")
 
-    st.subheader("Side-by-side algorithm comparison")
-    rows = []
-    for algo, s in algo_report["per_algorithm"].items():
-        rows.append({"algorithm": algo, "runtime_s": s["runtime_s"], "peak_memory_mb": s["peak_memory_mb"],
-                     "frequent_itemsets": s["frequent_itemsets"], "max_itemset_size": s["max_itemset_size"],
-                     "rules_found": s["rules_found"]})
-    comp_df = pd.DataFrame(rows).set_index("algorithm")
-    st.dataframe(comp_df, width='stretch')
-    st.caption(f"Same itemsets found by all three algorithms: **{algo_report['same_itemsets_all_three']}** "
-               f"(min_support={algo_report['min_support']}, min_confidence={algo_report['min_confidence']}, "
-               f"min_lift={algo_report['min_lift']})")
-
-    c1, c2 = st.columns(2)
-    with c1:
-        fig, ax = plt.subplots(figsize=(5, 3.5))
-        algos = list(comp_df.index)
-        ax.bar(algos, comp_df["runtime_s"], color=[ALGO_COLORS.get(a, "#888") for a in algos])
-        ax.set_ylabel("runtime (s)")
-        ax.set_title("Runtime by algorithm")
-        st.pyplot(fig)
-    with c2:
-        fig, ax = plt.subplots(figsize=(5, 3.5))
-        ax.bar(algos, comp_df["peak_memory_mb"], color=[ALGO_COLORS.get(a, "#888") for a in algos])
-        ax.set_ylabel("peak memory (MB)")
-        ax.set_title("Memory by algorithm")
-        st.pyplot(fig)
-
-    for algo in algo_report["per_algorithm"]:
-        rules = load_pickle(f"{level}_rules_{algo}.pkl")
-        if rules is not None and len(rules):
-            with st.expander(f"Top rules by lift -- {algo} ({len(rules)} rules total)"):
-                st.dataframe(rules.head(10), width='stretch')
-                csv = rules.to_csv(index=False).encode()
-                st.download_button(f"Export {algo} rules as CSV", csv, f"{level}_rules_{algo}.csv",
-                                    key=f"dl_{algo}_{level}")
-
-    if eval_report:
-        st.subheader("Hold-out validation (Agent 6)")
-        st.caption(f"Evaluated on {eval_report['test_playlists']} unseen playlists")
-        for algo, res in eval_report["per_algorithm"].items():
-            top = res["top_rules_validated"]
-            if not top:
+        st.subheader("Output examples: discovered rules")
+        for algo in algo_report["per_algorithm"]:
+            rules = load_pickle(f"{level}_rules_{algo}.pkl")
+            if rules is None or not len(rules):
                 continue
-            rates = [r["holdout_validation_rate"] for r in top if r["holdout_validation_rate"] is not None]
-            avg_rate = sum(rates) / len(rates) if rates else None
-            st.write(f"**{algo}**: {res['total_rules']} rules; "
-                     f"avg hold-out validation rate of top rules = "
-                     f"{avg_rate:.2%}" if avg_rate is not None else f"**{algo}**: no coverage in hold-out")
+            with st.expander(f"{algo}: top rules by lift ({len(rules)} rules)"):
+                shown = rules.copy()
+                shown["antecedents"] = shown["antecedents"].map(lambda s: readable(s, names))
+                shown["consequents"] = shown["consequents"].map(lambda s: readable(s, names))
+                st.dataframe(shown.head(15), width="stretch", hide_index=True)
+                st.download_button(f"Export {algo} rules (CSV)", shown.to_csv(index=False).encode(),
+                                   f"{level}_rules_{algo}.csv", key=f"rules_{algo}_{level}")
+
+        if eval_report and "top_rules" in eval_report:
+            st.subheader(f"Hold-out validation on {eval_report['test_playlists']:,} unseen playlists (Agent 6)")
+            algo = st.selectbox("Algorithm", list(eval_report["top_rules"]), key="holdout_algo")
+            top = pd.DataFrame(eval_report["top_rules"][algo])
+            if len(top):
+                top["antecedents"] = top["antecedents"].map(lambda s: readable(s, names))
+                top["consequents"] = top["consequents"].map(lambda s: readable(s, names))
+                st.dataframe(top, width="stretch", hide_index=True)
+                show_fig(plots.holdout(eval_report, algo), f"holdout_{level}_{algo}")
+    else:
+        st.info(f"No workflow results yet for level='{level}'. Run the workflow first.")
+
+    st.divider()
+    st.subheader("Performance analysis (python src/experiments.py)")
+    exp = load_json("experiments.json")
+    if not exp:
+        st.info("Run `python src/experiments.py` to create the performance analysis.")
+        return
+    tabs = st.tabs(["Dataset size", "Task agents", "min_support", "Outlier removal", "Significance", "LLM cost"])
+    with tabs[0]:
+        show_fig(plots.runtime_vs_size(exp), "fig_runtime_vs_size")
+    with tabs[1]:
+        show_fig(plots.agent_steps_vs_size(exp), "fig_agent_steps_vs_size")
+        st.dataframe(pd.DataFrame({k: v["agent_step_runtime_s"] for k, v in exp["runtime_vs_size"].items()}),
+                     width="stretch")
+    with tabs[2]:
+        show_fig(plots.min_support_effect(exp), "fig_min_support")
+    with tabs[3]:
+        show_fig(plots.outlier_effect(exp), "fig_outliers")
+    with tabs[4]:
+        show_fig(plots.significance(exp), "fig_significance")
+        st.dataframe(pd.DataFrame(exp["significance"]["paired_t_tests"]).T, width="stretch")
+    with tabs[5]:
+        rows = plots.load_llm_rows()
+        if rows:
+            show_fig(plots.llm_per_agent(rows), "fig_llm_per_agent")
+        else:
+            st.caption("No LLM log yet.")
+    if st.button("Save all charts to report/figures/"):
+        plots.save_all()
+        st.success("Charts saved to report/figures/")
 
 
 # ---------------------------------------------------------------- Nav

@@ -1,99 +1,508 @@
 {
   "level": "track",
-  "test_playlists": 3862,
+  "test_playlists": 2893,
   "per_algorithm": {
     "apriori": {
-      "total_rules": 2,
-      "top_rules_validated": [
-        {
-          "antecedents": [
-            "spotify:track:0VgkVdmE4gld66l8iyGjgx",
-            "spotify:track:6HZILIRieu8S0iqY8kIKhj"
-          ],
-          "consequents": [
-            "spotify:track:7KXjTSCq5nL1LoYtL7XAwS"
-          ],
-          "train_confidence": 0.8971428571428571,
-          "train_lift": 20.574936263736262,
-          "holdout_playlists_matching_antecedent": 49,
-          "holdout_validation_rate": 0.7959183673469388
-        },
-        {
-          "antecedents": [
-            "spotify:track:6HZILIRieu8S0iqY8kIKhj",
-            "spotify:track:7GX5flRQZVHRAGd6B4TmDO"
-          ],
-          "consequents": [
-            "spotify:track:7KXjTSCq5nL1LoYtL7XAwS"
-          ],
-          "train_confidence": 0.8306878306878307,
-          "train_lift": 19.05086691086691,
-          "holdout_playlists_matching_antecedent": 50,
-          "holdout_validation_rate": 0.78
-        }
-      ]
+      "total_rules": 221,
+      "mean_rule_support": 0.0121,
+      "mean_rule_confidence": 0.4431,
+      "mean_rule_lift": 14.898,
+      "top_rules_checked": 10,
+      "mean_holdout_confidence": 0.51,
+      "mean_holdout_lift": 22.1318,
+      "significant_rules_p_lt_0.05": 10
     },
     "fpgrowth": {
-      "total_rules": 2,
-      "top_rules_validated": [
-        {
-          "antecedents": [
-            "spotify:track:0VgkVdmE4gld66l8iyGjgx",
-            "spotify:track:6HZILIRieu8S0iqY8kIKhj"
-          ],
-          "consequents": [
-            "spotify:track:7KXjTSCq5nL1LoYtL7XAwS"
-          ],
-          "train_confidence": 0.8971428571428571,
-          "train_lift": 20.574936263736262,
-          "holdout_playlists_matching_antecedent": 49,
-          "holdout_validation_rate": 0.7959183673469388
-        },
-        {
-          "antecedents": [
-            "spotify:track:6HZILIRieu8S0iqY8kIKhj",
-            "spotify:track:7GX5flRQZVHRAGd6B4TmDO"
-          ],
-          "consequents": [
-            "spotify:track:7KXjTSCq5nL1LoYtL7XAwS"
-          ],
-          "train_confidence": 0.8306878306878307,
-          "train_lift": 19.05086691086691,
-          "holdout_playlists_matching_antecedent": 50,
-          "holdout_validation_rate": 0.78
-        }
-      ]
+      "total_rules": 221,
+      "mean_rule_support": 0.0121,
+      "mean_rule_confidence": 0.4431,
+      "mean_rule_lift": 14.898,
+      "top_rules_checked": 10,
+      "mean_holdout_confidence": 0.51,
+      "mean_holdout_lift": 22.1318,
+      "significant_rules_p_lt_0.05": 10
     },
     "eclat": {
-      "total_rules": 2,
-      "top_rules_validated": [
-        {
-          "antecedents": [
-            "spotify:track:0VgkVdmE4gld66l8iyGjgx",
-            "spotify:track:6HZILIRieu8S0iqY8kIKhj"
-          ],
-          "consequents": [
-            "spotify:track:7KXjTSCq5nL1LoYtL7XAwS"
-          ],
-          "train_confidence": 0.8971428571428571,
-          "train_lift": 20.574936263736262,
-          "holdout_playlists_matching_antecedent": 49,
-          "holdout_validation_rate": 0.7959183673469388
-        },
-        {
-          "antecedents": [
-            "spotify:track:6HZILIRieu8S0iqY8kIKhj",
-            "spotify:track:7GX5flRQZVHRAGd6B4TmDO"
-          ],
-          "consequents": [
-            "spotify:track:7KXjTSCq5nL1LoYtL7XAwS"
-          ],
-          "train_confidence": 0.8306878306878307,
-          "train_lift": 19.05086691086691,
-          "holdout_playlists_matching_antecedent": 50,
-          "holdout_validation_rate": 0.78
-        }
-      ]
+      "total_rules": 221,
+      "mean_rule_support": 0.0121,
+      "mean_rule_confidence": 0.4431,
+      "mean_rule_lift": 14.898,
+      "top_rules_checked": 10,
+      "mean_holdout_confidence": 0.51,
+      "mean_holdout_lift": 22.1318,
+      "significant_rules_p_lt_0.05": 10
     }
+  },
+  "tool_runtime_s": 0.081,
+  "user_parameters_used": {
+    "n_playlists": 20000,
+    "level": "track",
+    "min_support": 0.01,
+    "min_confidence": 0.3,
+    "min_lift": 1.0
+  },
+  "top_rules": {
+    "apriori": [
+      {
+        "antecedents": [
+          "spotify:track:1e1JKLEDKP7hEQzJfNAgPl"
+        ],
+        "consequents": [
+          "spotify:track:2fQrGHiQOvpL9UgPvtYy6G"
+        ],
+        "train_support": 0.0106,
+        "train_confidence": 0.5922,
+        "train_lift": 29.151,
+        "holdout_matches": 57,
+        "holdout_confidence": 0.5088,
+        "holdout_lift": 22.998,
+        "p_value": 8.21e-33
+      },
+      {
+        "antecedents": [
+          "spotify:track:2fQrGHiQOvpL9UgPvtYy6G"
+        ],
+        "consequents": [
+          "spotify:track:1e1JKLEDKP7hEQzJfNAgPl"
+        ],
+        "train_support": 0.0106,
+        "train_confidence": 0.5202,
+        "train_lift": 29.151,
+        "holdout_matches": 64,
+        "holdout_confidence": 0.4531,
+        "holdout_lift": 22.998,
+        "p_value": 2.46e-32
+      },
+      {
+        "antecedents": [
+          "spotify:track:69bp2EbF7Q2rqc5N3ylezZ"
+        ],
+        "consequents": [
+          "spotify:track:3pzjHKrQSvXGHQ98dx18HI"
+        ],
+        "train_support": 0.0123,
+        "train_confidence": 0.5013,
+        "train_lift": 24.83,
+        "holdout_matches": 84,
+        "holdout_confidence": 0.5119,
+        "holdout_lift": 20.569,
+        "p_value": 6.37e-46
+      },
+      {
+        "antecedents": [
+          "spotify:track:3pzjHKrQSvXGHQ98dx18HI"
+        ],
+        "consequents": [
+          "spotify:track:69bp2EbF7Q2rqc5N3ylezZ"
+        ],
+        "train_support": 0.0123,
+        "train_confidence": 0.6113,
+        "train_lift": 24.83,
+        "holdout_matches": 72,
+        "holdout_confidence": 0.5972,
+        "holdout_lift": 20.569,
+        "p_value": 4.01e-47
+      },
+      {
+        "antecedents": [
+          "spotify:track:43PuMrRfbyyuz4QpZ3oAwN"
+        ],
+        "consequents": [
+          "spotify:track:3pXF1nA74528Edde4of9CC"
+        ],
+        "train_support": 0.0104,
+        "train_confidence": 0.5342,
+        "train_lift": 24.538,
+        "holdout_matches": 57,
+        "holdout_confidence": 0.5263,
+        "holdout_lift": 29.856,
+        "p_value": 2.15e-37
+      },
+      {
+        "antecedents": [
+          "spotify:track:3pXF1nA74528Edde4of9CC"
+        ],
+        "consequents": [
+          "spotify:track:43PuMrRfbyyuz4QpZ3oAwN"
+        ],
+        "train_support": 0.0104,
+        "train_confidence": 0.4767,
+        "train_lift": 24.538,
+        "holdout_matches": 51,
+        "holdout_confidence": 0.5882,
+        "holdout_lift": 29.856,
+        "p_value": 5.23e-38
+      },
+      {
+        "antecedents": [
+          "spotify:track:6p8NuHm8uCGnn2Dtbtf7zE"
+        ],
+        "consequents": [
+          "spotify:track:7KOlJ92bu51cltsD9KU5I7"
+        ],
+        "train_support": 0.0121,
+        "train_confidence": 0.5276,
+        "train_lift": 23.551,
+        "holdout_matches": 73,
+        "holdout_confidence": 0.589,
+        "holdout_lift": 21.301,
+        "p_value": 1.21e-47
+      },
+      {
+        "antecedents": [
+          "spotify:track:7KOlJ92bu51cltsD9KU5I7"
+        ],
+        "consequents": [
+          "spotify:track:6p8NuHm8uCGnn2Dtbtf7zE"
+        ],
+        "train_support": 0.0121,
+        "train_confidence": 0.5395,
+        "train_lift": 23.551,
+        "holdout_matches": 80,
+        "holdout_confidence": 0.5375,
+        "holdout_lift": 21.301,
+        "p_value": 6.59e-47
+      },
+      {
+        "antecedents": [
+          "spotify:track:6HZILIRieu8S0iqY8kIKhj"
+        ],
+        "consequents": [
+          "spotify:track:0VgkVdmE4gld66l8iyGjgx",
+          "spotify:track:7KXjTSCq5nL1LoYtL7XAwS"
+        ],
+        "train_support": 0.0103,
+        "train_confidence": 0.4219,
+        "train_lift": 23.146,
+        "holdout_matches": 86,
+        "holdout_confidence": 0.314,
+        "holdout_lift": 15.935,
+        "p_value": 4.64e-25
+      },
+      {
+        "antecedents": [
+          "spotify:track:0VgkVdmE4gld66l8iyGjgx",
+          "spotify:track:7KXjTSCq5nL1LoYtL7XAwS"
+        ],
+        "consequents": [
+          "spotify:track:6HZILIRieu8S0iqY8kIKhj"
+        ],
+        "train_support": 0.0103,
+        "train_confidence": 0.5625,
+        "train_lift": 23.146,
+        "holdout_matches": 57,
+        "holdout_confidence": 0.4737,
+        "holdout_lift": 15.935,
+        "p_value": 3.49e-26
+      }
+    ],
+    "fpgrowth": [
+      {
+        "antecedents": [
+          "spotify:track:1e1JKLEDKP7hEQzJfNAgPl"
+        ],
+        "consequents": [
+          "spotify:track:2fQrGHiQOvpL9UgPvtYy6G"
+        ],
+        "train_support": 0.0106,
+        "train_confidence": 0.5922,
+        "train_lift": 29.151,
+        "holdout_matches": 57,
+        "holdout_confidence": 0.5088,
+        "holdout_lift": 22.998,
+        "p_value": 8.21e-33
+      },
+      {
+        "antecedents": [
+          "spotify:track:2fQrGHiQOvpL9UgPvtYy6G"
+        ],
+        "consequents": [
+          "spotify:track:1e1JKLEDKP7hEQzJfNAgPl"
+        ],
+        "train_support": 0.0106,
+        "train_confidence": 0.5202,
+        "train_lift": 29.151,
+        "holdout_matches": 64,
+        "holdout_confidence": 0.4531,
+        "holdout_lift": 22.998,
+        "p_value": 2.46e-32
+      },
+      {
+        "antecedents": [
+          "spotify:track:3pzjHKrQSvXGHQ98dx18HI"
+        ],
+        "consequents": [
+          "spotify:track:69bp2EbF7Q2rqc5N3ylezZ"
+        ],
+        "train_support": 0.0123,
+        "train_confidence": 0.6113,
+        "train_lift": 24.83,
+        "holdout_matches": 72,
+        "holdout_confidence": 0.5972,
+        "holdout_lift": 20.569,
+        "p_value": 4.01e-47
+      },
+      {
+        "antecedents": [
+          "spotify:track:69bp2EbF7Q2rqc5N3ylezZ"
+        ],
+        "consequents": [
+          "spotify:track:3pzjHKrQSvXGHQ98dx18HI"
+        ],
+        "train_support": 0.0123,
+        "train_confidence": 0.5013,
+        "train_lift": 24.83,
+        "holdout_matches": 84,
+        "holdout_confidence": 0.5119,
+        "holdout_lift": 20.569,
+        "p_value": 6.37e-46
+      },
+      {
+        "antecedents": [
+          "spotify:track:43PuMrRfbyyuz4QpZ3oAwN"
+        ],
+        "consequents": [
+          "spotify:track:3pXF1nA74528Edde4of9CC"
+        ],
+        "train_support": 0.0104,
+        "train_confidence": 0.5342,
+        "train_lift": 24.538,
+        "holdout_matches": 57,
+        "holdout_confidence": 0.5263,
+        "holdout_lift": 29.856,
+        "p_value": 2.15e-37
+      },
+      {
+        "antecedents": [
+          "spotify:track:3pXF1nA74528Edde4of9CC"
+        ],
+        "consequents": [
+          "spotify:track:43PuMrRfbyyuz4QpZ3oAwN"
+        ],
+        "train_support": 0.0104,
+        "train_confidence": 0.4767,
+        "train_lift": 24.538,
+        "holdout_matches": 51,
+        "holdout_confidence": 0.5882,
+        "holdout_lift": 29.856,
+        "p_value": 5.23e-38
+      },
+      {
+        "antecedents": [
+          "spotify:track:6p8NuHm8uCGnn2Dtbtf7zE"
+        ],
+        "consequents": [
+          "spotify:track:7KOlJ92bu51cltsD9KU5I7"
+        ],
+        "train_support": 0.0121,
+        "train_confidence": 0.5276,
+        "train_lift": 23.551,
+        "holdout_matches": 73,
+        "holdout_confidence": 0.589,
+        "holdout_lift": 21.301,
+        "p_value": 1.21e-47
+      },
+      {
+        "antecedents": [
+          "spotify:track:7KOlJ92bu51cltsD9KU5I7"
+        ],
+        "consequents": [
+          "spotify:track:6p8NuHm8uCGnn2Dtbtf7zE"
+        ],
+        "train_support": 0.0121,
+        "train_confidence": 0.5395,
+        "train_lift": 23.551,
+        "holdout_matches": 80,
+        "holdout_confidence": 0.5375,
+        "holdout_lift": 21.301,
+        "p_value": 6.59e-47
+      },
+      {
+        "antecedents": [
+          "spotify:track:6HZILIRieu8S0iqY8kIKhj"
+        ],
+        "consequents": [
+          "spotify:track:0VgkVdmE4gld66l8iyGjgx",
+          "spotify:track:7KXjTSCq5nL1LoYtL7XAwS"
+        ],
+        "train_support": 0.0103,
+        "train_confidence": 0.4219,
+        "train_lift": 23.146,
+        "holdout_matches": 86,
+        "holdout_confidence": 0.314,
+        "holdout_lift": 15.935,
+        "p_value": 4.64e-25
+      },
+      {
+        "antecedents": [
+          "spotify:track:0VgkVdmE4gld66l8iyGjgx",
+          "spotify:track:7KXjTSCq5nL1LoYtL7XAwS"
+        ],
+        "consequents": [
+          "spotify:track:6HZILIRieu8S0iqY8kIKhj"
+        ],
+        "train_support": 0.0103,
+        "train_confidence": 0.5625,
+        "train_lift": 23.146,
+        "holdout_matches": 57,
+        "holdout_confidence": 0.4737,
+        "holdout_lift": 15.935,
+        "p_value": 3.49e-26
+      }
+    ],
+    "eclat": [
+      {
+        "antecedents": [
+          "spotify:track:1e1JKLEDKP7hEQzJfNAgPl"
+        ],
+        "consequents": [
+          "spotify:track:2fQrGHiQOvpL9UgPvtYy6G"
+        ],
+        "train_support": 0.0106,
+        "train_confidence": 0.5922,
+        "train_lift": 29.151,
+        "holdout_matches": 57,
+        "holdout_confidence": 0.5088,
+        "holdout_lift": 22.998,
+        "p_value": 8.21e-33
+      },
+      {
+        "antecedents": [
+          "spotify:track:2fQrGHiQOvpL9UgPvtYy6G"
+        ],
+        "consequents": [
+          "spotify:track:1e1JKLEDKP7hEQzJfNAgPl"
+        ],
+        "train_support": 0.0106,
+        "train_confidence": 0.5202,
+        "train_lift": 29.151,
+        "holdout_matches": 64,
+        "holdout_confidence": 0.4531,
+        "holdout_lift": 22.998,
+        "p_value": 2.46e-32
+      },
+      {
+        "antecedents": [
+          "spotify:track:69bp2EbF7Q2rqc5N3ylezZ"
+        ],
+        "consequents": [
+          "spotify:track:3pzjHKrQSvXGHQ98dx18HI"
+        ],
+        "train_support": 0.0123,
+        "train_confidence": 0.5013,
+        "train_lift": 24.83,
+        "holdout_matches": 84,
+        "holdout_confidence": 0.5119,
+        "holdout_lift": 20.569,
+        "p_value": 6.37e-46
+      },
+      {
+        "antecedents": [
+          "spotify:track:3pzjHKrQSvXGHQ98dx18HI"
+        ],
+        "consequents": [
+          "spotify:track:69bp2EbF7Q2rqc5N3ylezZ"
+        ],
+        "train_support": 0.0123,
+        "train_confidence": 0.6113,
+        "train_lift": 24.83,
+        "holdout_matches": 72,
+        "holdout_confidence": 0.5972,
+        "holdout_lift": 20.569,
+        "p_value": 4.01e-47
+      },
+      {
+        "antecedents": [
+          "spotify:track:43PuMrRfbyyuz4QpZ3oAwN"
+        ],
+        "consequents": [
+          "spotify:track:3pXF1nA74528Edde4of9CC"
+        ],
+        "train_support": 0.0104,
+        "train_confidence": 0.5342,
+        "train_lift": 24.538,
+        "holdout_matches": 57,
+        "holdout_confidence": 0.5263,
+        "holdout_lift": 29.856,
+        "p_value": 2.15e-37
+      },
+      {
+        "antecedents": [
+          "spotify:track:3pXF1nA74528Edde4of9CC"
+        ],
+        "consequents": [
+          "spotify:track:43PuMrRfbyyuz4QpZ3oAwN"
+        ],
+        "train_support": 0.0104,
+        "train_confidence": 0.4767,
+        "train_lift": 24.538,
+        "holdout_matches": 51,
+        "holdout_confidence": 0.5882,
+        "holdout_lift": 29.856,
+        "p_value": 5.23e-38
+      },
+      {
+        "antecedents": [
+          "spotify:track:6p8NuHm8uCGnn2Dtbtf7zE"
+        ],
+        "consequents": [
+          "spotify:track:7KOlJ92bu51cltsD9KU5I7"
+        ],
+        "train_support": 0.0121,
+        "train_confidence": 0.5276,
+        "train_lift": 23.551,
+        "holdout_matches": 73,
+        "holdout_confidence": 0.589,
+        "holdout_lift": 21.301,
+        "p_value": 1.21e-47
+      },
+      {
+        "antecedents": [
+          "spotify:track:7KOlJ92bu51cltsD9KU5I7"
+        ],
+        "consequents": [
+          "spotify:track:6p8NuHm8uCGnn2Dtbtf7zE"
+        ],
+        "train_support": 0.0121,
+        "train_confidence": 0.5395,
+        "train_lift": 23.551,
+        "holdout_matches": 80,
+        "holdout_confidence": 0.5375,
+        "holdout_lift": 21.301,
+        "p_value": 6.59e-47
+      },
+      {
+        "antecedents": [
+          "spotify:track:6HZILIRieu8S0iqY8kIKhj"
+        ],
+        "consequents": [
+          "spotify:track:0VgkVdmE4gld66l8iyGjgx",
+          "spotify:track:7KXjTSCq5nL1LoYtL7XAwS"
+        ],
+        "train_support": 0.0103,
+        "train_confidence": 0.4219,
+        "train_lift": 23.146,
+        "holdout_matches": 86,
+        "holdout_confidence": 0.314,
+        "holdout_lift": 15.935,
+        "p_value": 4.64e-25
+      },
+      {
+        "antecedents": [
+          "spotify:track:0VgkVdmE4gld66l8iyGjgx",
+          "spotify:track:7KXjTSCq5nL1LoYtL7XAwS"
+        ],
+        "consequents": [
+          "spotify:track:6HZILIRieu8S0iqY8kIKhj"
+        ],
+        "train_support": 0.0103,
+        "train_confidence": 0.5625,
+        "train_lift": 23.146,
+        "holdout_matches": 57,
+        "holdout_confidence": 0.4737,
+        "holdout_lift": 15.935,
+        "p_value": 3.49e-26
+      }
+    ]
   }
 }

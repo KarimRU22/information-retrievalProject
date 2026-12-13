@@ -1,5 +1,6 @@
 {
   "level": "artist",
+  "item_type": "Spotify artist URI",
   "train": {
     "level": "artist",
     "transactions": 17000,
@@ -15,5 +16,13 @@
     "avg_items": 37.55,
     "median_items": 29.0,
     "max_items": 193
+  },
+  "tool_runtime_s": 2.353,
+  "user_parameters_used": {
+    "n_playlists": 20000,
+    "level": "artist",
+    "min_support": 0.05,
+    "min_confidence": 0.3,
+    "min_lift": 1.0
   }
 }

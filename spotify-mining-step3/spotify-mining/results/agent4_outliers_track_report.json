@@ -1,16 +1,26 @@
 {
+  "method": "IQR rule on playlist length (k=1.5) + items in fewer than 5 playlists",
   "q1": 26.0,
-  "q3": 91.0,
-  "iqr": 65.0,
+  "q3": 90.0,
+  "iqr": 64.0,
   "length_bounds": [
     1.0,
-    188.5
+    186.0
   ],
-  "playlists_before": 16000,
-  "length_outliers_removed": 671,
-  "rare_items_removed": 178173,
-  "items_kept": 28324,
-  "playlists_after": 14907,
-  "test_playlists_before": 4000,
-  "test_playlists_after_vocab_restriction": 3862
+  "playlists_before": 17000,
+  "length_outlier_playlists": 765,
+  "rare_items": 183500,
+  "items_kept": 29555,
+  "playlists_after": 15801,
+  "test_playlists_before": 3000,
+  "test_playlists_after_vocab_restriction": 2893,
+  "data_changed": true,
+  "tool_runtime_s": 0.935,
+  "user_parameters_used": {
+    "n_playlists": 20000,
+    "level": "track",
+    "min_support": 0.01,
+    "min_confidence": 0.3,
+    "min_lift": 1.0
+  }
 }

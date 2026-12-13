@@ -1,100 +1,130 @@
 {
   "level": "artist",
-  "generated_at": "2026-12-13 00:54:59",
+  "min_support": 0.05,
+  "min_confidence": 0.3,
+  "min_lift": 1.0,
+  "generated_at": "2026-12-13 19:37:03",
   "runtime_vs_size": {
     "10%": {
-      "playlists": 1815,
+      "playlists": 2000,
+      "train_transactions": 1522,
+      "agent_step_runtime_s": {
+        "1_transformation": 0.656,
+        "2_filtering": 0.032,
+        "3_feature_extraction": 0.159,
+        "4_outlier_detection": 0.025,
+        "5_algorithm_execution": 3.728,
+        "6_evaluation": 0.007
+      },
       "per_algorithm": {
         "apriori": {
           "algorithm": "apriori",
           "min_support": 0.05,
-          "transactions": 1815,
-          "frequent_itemsets": 92,
-          "max_itemset_size": 2,
-          "runtime_s": 1.653,
-          "peak_memory_mb": 5.2
+          "transactions": 1522,
+          "frequent_itemsets": 96,
+          "max_itemset_size": 3,
+          "runtime_s": 1.515,
+          "peak_memory_mb": 4.6
         },
         "fpgrowth": {
           "algorithm": "fpgrowth",
           "min_support": 0.05,
-          "transactions": 1815,
-          "frequent_itemsets": 92,
-          "max_itemset_size": 2,
-          "runtime_s": 2.251,
-          "peak_memory_mb": 8.5
+          "transactions": 1522,
+          "frequent_itemsets": 96,
+          "max_itemset_size": 3,
+          "runtime_s": 1.969,
+          "peak_memory_mb": 6.9
         },
         "eclat": {
           "algorithm": "eclat",
           "min_support": 0.05,
-          "transactions": 1815,
-          "frequent_itemsets": 92,
-          "max_itemset_size": 2,
-          "runtime_s": 0.263,
-          "peak_memory_mb": 3.4
+          "transactions": 1522,
+          "frequent_itemsets": 96,
+          "max_itemset_size": 3,
+          "runtime_s": 0.219,
+          "peak_memory_mb": 2.8
         }
       }
     },
     "50%": {
-      "playlists": 9473,
+      "playlists": 10000,
+      "train_transactions": 8001,
+      "agent_step_runtime_s": {
+        "1_transformation": 3.291,
+        "2_filtering": 0.179,
+        "3_feature_extraction": 0.795,
+        "4_outlier_detection": 0.123,
+        "5_algorithm_execution": 12.997,
+        "6_evaluation": 0.027
+      },
       "per_algorithm": {
         "apriori": {
           "algorithm": "apriori",
           "min_support": 0.05,
-          "transactions": 9473,
-          "frequent_itemsets": 87,
+          "transactions": 8001,
+          "frequent_itemsets": 83,
           "max_itemset_size": 2,
-          "runtime_s": 4.611,
-          "peak_memory_mb": 19.9
+          "runtime_s": 4.113,
+          "peak_memory_mb": 17.2
         },
         "fpgrowth": {
           "algorithm": "fpgrowth",
           "min_support": 0.05,
-          "transactions": 9473,
-          "frequent_itemsets": 87,
+          "transactions": 8001,
+          "frequent_itemsets": 83,
           "max_itemset_size": 2,
-          "runtime_s": 8.955,
-          "peak_memory_mb": 78.9
+          "runtime_s": 7.622,
+          "peak_memory_mb": 61.2
         },
         "eclat": {
           "algorithm": "eclat",
           "min_support": 0.05,
-          "transactions": 9473,
-          "frequent_itemsets": 87,
+          "transactions": 8001,
+          "frequent_itemsets": 83,
           "max_itemset_size": 2,
-          "runtime_s": 1.458,
-          "peak_memory_mb": 18.5
+          "runtime_s": 1.194,
+          "peak_memory_mb": 15.5
         }
       }
     },
     "100%": {
-      "playlists": 18951,
+      "playlists": 20000,
+      "train_transactions": 16097,
+      "agent_step_runtime_s": {
+        "1_transformation": 6.599,
+        "2_filtering": 0.356,
+        "3_feature_extraction": 1.635,
+        "4_outlier_detection": 0.249,
+        "5_algorithm_execution": 22.821,
+        "6_evaluation": 0.055
+      },
       "per_algorithm": {
         "apriori": {
           "algorithm": "apriori",
           "min_support": 0.05,
-          "transactions": 18951,
-          "frequent_itemsets": 79,
+          "transactions": 16097,
+          "frequent_itemsets": 80,
           "max_itemset_size": 2,
-          "runtime_s": 7.393,
-          "peak_memory_mb": 34.5
+          "runtime_s": 6.64,
+          "peak_memory_mb": 30.2
         },
         "fpgrowth": {
           "algorithm": "fpgrowth",
           "min_support": 0.05,
-          "transactions": 18951,
-          "frequent_itemsets": 79,
+          "transactions": 16097,
+          "frequent_itemsets": 80,
           "max_itemset_size": 2,
-          "runtime_s": 15.778,
-          "peak_memory_mb": 222.6
+          "runtime_s": 13.637,
+          "peak_memory_mb": 173.3
         },
         "eclat": {
           "algorithm": "eclat",
           "min_support": 0.05,
-          "transactions": 18951,
-          "frequent_itemsets": 79,
+          "transactions": 16097,
+          "frequent_itemsets": 80,
           "max_itemset_size": 2,
-          "runtime_s": 2.902,
-          "peak_memory_mb": 36.9
+          "runtime_s": 2.436,
+          "peak_memory_mb": 31.2
         }
       }
     }
@@ -104,243 +134,385 @@
       "apriori": {
         "algorithm": "apriori",
         "min_support": 0.02,
-        "transactions": 18951,
-        "frequent_itemsets": 1619,
+        "transactions": 16097,
+        "frequent_itemsets": 1700,
         "max_itemset_size": 5,
-        "runtime_s": 11.98,
-        "peak_memory_mb": 34.5
+        "runtime_s": 10.862,
+        "peak_memory_mb": 30.4,
+        "rules_found": 5017
       },
       "fpgrowth": {
         "algorithm": "fpgrowth",
         "min_support": 0.02,
-        "transactions": 18951,
-        "frequent_itemsets": 1619,
+        "transactions": 16097,
+        "frequent_itemsets": 1700,
         "max_itemset_size": 5,
-        "runtime_s": 27.803,
-        "peak_memory_mb": 222.6
+        "runtime_s": 24.073,
+        "peak_memory_mb": 173.3,
+        "rules_found": 5017
       },
       "eclat": {
         "algorithm": "eclat",
         "min_support": 0.02,
-        "transactions": 18951,
-        "frequent_itemsets": 1619,
+        "transactions": 16097,
+        "frequent_itemsets": 1700,
         "max_itemset_size": 5,
-        "runtime_s": 4.35,
-        "peak_memory_mb": 37.3
+        "runtime_s": 3.795,
+        "peak_memory_mb": 31.6,
+        "rules_found": 5017
       }
     },
     "0.03": {
       "apriori": {
         "algorithm": "apriori",
         "min_support": 0.03,
-        "transactions": 18951,
-        "frequent_itemsets": 382,
-        "max_itemset_size": 3,
-        "runtime_s": 9.465,
-        "peak_memory_mb": 34.5
+        "transactions": 16097,
+        "frequent_itemsets": 388,
+        "max_itemset_size": 4,
+        "runtime_s": 7.407,
+        "peak_memory_mb": 30.3,
+        "rules_found": 489
       },
       "fpgrowth": {
         "algorithm": "fpgrowth",
         "min_support": 0.03,
-        "transactions": 18951,
-        "frequent_itemsets": 382,
-        "max_itemset_size": 3,
-        "runtime_s": 21.2,
-        "peak_memory_mb": 222.6
+        "transactions": 16097,
+        "frequent_itemsets": 388,
+        "max_itemset_size": 4,
+        "runtime_s": 18.229,
+        "peak_memory_mb": 173.3,
+        "rules_found": 489
       },
       "eclat": {
         "algorithm": "eclat",
         "min_support": 0.03,
-        "transactions": 18951,
-        "frequent_itemsets": 382,
-        "max_itemset_size": 3,
-        "runtime_s": 3.286,
-        "peak_memory_mb": 37.0
+        "transactions": 16097,
+        "frequent_itemsets": 388,
+        "max_itemset_size": 4,
+        "runtime_s": 2.821,
+        "peak_memory_mb": 31.3,
+        "rules_found": 489
       }
     },
     "0.05": {
       "apriori": {
         "algorithm": "apriori",
         "min_support": 0.05,
-        "transactions": 18951,
-        "frequent_itemsets": 79,
+        "transactions": 16097,
+        "frequent_itemsets": 80,
         "max_itemset_size": 2,
-        "runtime_s": 7.937,
-        "peak_memory_mb": 34.5
+        "runtime_s": 7.123,
+        "peak_memory_mb": 30.2,
+        "rules_found": 32
       },
       "fpgrowth": {
         "algorithm": "fpgrowth",
         "min_support": 0.05,
-        "transactions": 18951,
-        "frequent_itemsets": 79,
+        "transactions": 16097,
+        "frequent_itemsets": 80,
         "max_itemset_size": 2,
-        "runtime_s": 15.963,
-        "peak_memory_mb": 222.6
+        "runtime_s": 13.674,
+        "peak_memory_mb": 173.3,
+        "rules_found": 32
       },
       "eclat": {
         "algorithm": "eclat",
         "min_support": 0.05,
-        "transactions": 18951,
-        "frequent_itemsets": 79,
+        "transactions": 16097,
+        "frequent_itemsets": 80,
         "max_itemset_size": 2,
-        "runtime_s": 2.996,
-        "peak_memory_mb": 36.9
+        "runtime_s": 2.447,
+        "peak_memory_mb": 31.2,
+        "rules_found": 32
       }
     },
     "0.08": {
       "apriori": {
         "algorithm": "apriori",
         "min_support": 0.08,
-        "transactions": 18951,
+        "transactions": 16097,
         "frequent_itemsets": 19,
         "max_itemset_size": 2,
-        "runtime_s": 7.371,
-        "peak_memory_mb": 34.5
+        "runtime_s": 6.533,
+        "peak_memory_mb": 30.3,
+        "rules_found": 2
       },
       "fpgrowth": {
         "algorithm": "fpgrowth",
         "min_support": 0.08,
-        "transactions": 18951,
+        "transactions": 16097,
         "frequent_itemsets": 19,
         "max_itemset_size": 2,
-        "runtime_s": 12.665,
-        "peak_memory_mb": 222.6
+        "runtime_s": 11.485,
+        "peak_memory_mb": 173.2,
+        "rules_found": 2
       },
       "eclat": {
         "algorithm": "eclat",
         "min_support": 0.08,
-        "transactions": 18951,
+        "transactions": 16097,
         "frequent_itemsets": 19,
         "max_itemset_size": 2,
-        "runtime_s": 2.981,
-        "peak_memory_mb": 36.9
+        "runtime_s": 2.45,
+        "peak_memory_mb": 31.2,
+        "rules_found": 2
       }
     },
     "0.1": {
       "apriori": {
         "algorithm": "apriori",
         "min_support": 0.1,
-        "transactions": 18951,
+        "transactions": 16097,
         "frequent_itemsets": 8,
         "max_itemset_size": 1,
-        "runtime_s": 6.974,
-        "peak_memory_mb": 34.6
+        "runtime_s": 6.316,
+        "peak_memory_mb": 30.3,
+        "rules_found": 0
       },
       "fpgrowth": {
         "algorithm": "fpgrowth",
         "min_support": 0.1,
-        "transactions": 18951,
+        "transactions": 16097,
         "frequent_itemsets": 8,
         "max_itemset_size": 1,
-        "runtime_s": 12.308,
-        "peak_memory_mb": 222.6
+        "runtime_s": 10.933,
+        "peak_memory_mb": 173.3,
+        "rules_found": 0
       },
       "eclat": {
         "algorithm": "eclat",
         "min_support": 0.1,
-        "transactions": 18951,
+        "transactions": 16097,
         "frequent_itemsets": 8,
         "max_itemset_size": 1,
-        "runtime_s": 2.868,
-        "peak_memory_mb": 36.9
+        "runtime_s": 2.442,
+        "peak_memory_mb": 31.2,
+        "rules_found": 0
       }
     }
   },
   "effect_of_outlier_removal": {
     "without_outlier_removal": {
-      "playlists": 20000,
+      "playlists": 17000,
       "per_algorithm": {
         "apriori": {
           "algorithm": "apriori",
           "min_support": 0.05,
-          "transactions": 20000,
-          "frequent_itemsets": 99,
+          "transactions": 17000,
+          "frequent_itemsets": 100,
           "max_itemset_size": 2,
-          "runtime_s": 30.121,
-          "peak_memory_mb": 102.4
+          "runtime_s": 27.524,
+          "peak_memory_mb": 93.0,
+          "rules_found": 42,
+          "holdout": {
+            "total_rules": 42,
+            "mean_rule_support": 0.0631,
+            "mean_rule_confidence": 0.5362,
+            "mean_rule_lift": 3.7,
+            "top_rules_checked": 10,
+            "mean_holdout_confidence": 0.5792,
+            "mean_holdout_lift": 5.1438,
+            "significant_rules_p_lt_0.05": 10
+          }
         },
         "fpgrowth": {
           "algorithm": "fpgrowth",
           "min_support": 0.05,
-          "transactions": 20000,
-          "frequent_itemsets": 99,
+          "transactions": 17000,
+          "frequent_itemsets": 100,
           "max_itemset_size": 2,
-          "runtime_s": 45.627,
-          "peak_memory_mb": 1050.7
+          "runtime_s": 40.549,
+          "peak_memory_mb": 836.8,
+          "rules_found": 42,
+          "holdout": {
+            "total_rules": 42,
+            "mean_rule_support": 0.0631,
+            "mean_rule_confidence": 0.5362,
+            "mean_rule_lift": 3.7,
+            "top_rules_checked": 10,
+            "mean_holdout_confidence": 0.5792,
+            "mean_holdout_lift": 5.1438,
+            "significant_rules_p_lt_0.05": 10
+          }
         },
         "eclat": {
           "algorithm": "eclat",
           "min_support": 0.05,
-          "transactions": 20000,
-          "frequent_itemsets": 99,
+          "transactions": 17000,
+          "frequent_itemsets": 100,
           "max_itemset_size": 2,
-          "runtime_s": 4.345,
-          "peak_memory_mb": 52.0
+          "runtime_s": 3.222,
+          "peak_memory_mb": 45.6,
+          "rules_found": 42,
+          "holdout": {
+            "total_rules": 42,
+            "mean_rule_support": 0.0631,
+            "mean_rule_confidence": 0.5362,
+            "mean_rule_lift": 3.7,
+            "top_rules_checked": 10,
+            "mean_holdout_confidence": 0.5792,
+            "mean_holdout_lift": 5.1438,
+            "significant_rules_p_lt_0.05": 10
+          }
         }
       }
     },
     "with_outlier_removal": {
-      "playlists": 18951,
+      "playlists": 16097,
       "per_algorithm": {
         "apriori": {
           "algorithm": "apriori",
           "min_support": 0.05,
-          "transactions": 18951,
-          "frequent_itemsets": 79,
+          "transactions": 16097,
+          "frequent_itemsets": 80,
           "max_itemset_size": 2,
-          "runtime_s": 7.115,
-          "peak_memory_mb": 34.6
+          "runtime_s": 6.901,
+          "peak_memory_mb": 30.2,
+          "rules_found": 32,
+          "holdout": {
+            "total_rules": 32,
+            "mean_rule_support": 0.0623,
+            "mean_rule_confidence": 0.5335,
+            "mean_rule_lift": 3.622,
+            "top_rules_checked": 10,
+            "mean_holdout_confidence": 0.5707,
+            "mean_holdout_lift": 4.3026,
+            "significant_rules_p_lt_0.05": 10
+          }
         },
         "fpgrowth": {
           "algorithm": "fpgrowth",
           "min_support": 0.05,
-          "transactions": 18951,
-          "frequent_itemsets": 79,
+          "transactions": 16097,
+          "frequent_itemsets": 80,
           "max_itemset_size": 2,
-          "runtime_s": 15.996,
-          "peak_memory_mb": 222.5
+          "runtime_s": 13.662,
+          "peak_memory_mb": 173.3,
+          "rules_found": 32,
+          "holdout": {
+            "total_rules": 32,
+            "mean_rule_support": 0.0623,
+            "mean_rule_confidence": 0.5335,
+            "mean_rule_lift": 3.622,
+            "top_rules_checked": 10,
+            "mean_holdout_confidence": 0.5707,
+            "mean_holdout_lift": 4.3026,
+            "significant_rules_p_lt_0.05": 10
+          }
         },
         "eclat": {
           "algorithm": "eclat",
           "min_support": 0.05,
-          "transactions": 18951,
-          "frequent_itemsets": 79,
+          "transactions": 16097,
+          "frequent_itemsets": 80,
           "max_itemset_size": 2,
-          "runtime_s": 2.992,
-          "peak_memory_mb": 36.9
+          "runtime_s": 2.443,
+          "peak_memory_mb": 31.2,
+          "rules_found": 32,
+          "holdout": {
+            "total_rules": 32,
+            "mean_rule_support": 0.0623,
+            "mean_rule_confidence": 0.5335,
+            "mean_rule_lift": 3.622,
+            "top_rules_checked": 10,
+            "mean_holdout_confidence": 0.5707,
+            "mean_holdout_lift": 4.3026,
+            "significant_rules_p_lt_0.05": 10
+          }
         }
       }
     }
   },
   "track_level_reference": {
-    "playlists": 18642,
+    "playlists": 15801,
+    "min_support": 0.01,
     "per_algorithm": {
       "apriori": {
         "algorithm": "apriori",
         "min_support": 0.01,
-        "transactions": 18642,
+        "transactions": 15801,
         "frequent_itemsets": 706,
         "max_itemset_size": 3,
-        "runtime_s": 27.769,
-        "peak_memory_mb": 79.9
+        "runtime_s": 23.818,
+        "peak_memory_mb": 69.2,
+        "rules_found": 221
       },
       "fpgrowth": {
         "algorithm": "fpgrowth",
         "min_support": 0.01,
-        "transactions": 18642,
+        "transactions": 15801,
         "frequent_itemsets": 706,
         "max_itemset_size": 3,
-        "runtime_s": 37.823,
-        "peak_memory_mb": 660.3
+        "runtime_s": 31.937,
+        "peak_memory_mb": 500.0,
+        "rules_found": 221
       },
       "eclat": {
         "algorithm": "eclat",
         "min_support": 0.01,
-        "transactions": 18642,
+        "transactions": 15801,
         "frequent_itemsets": 706,
         "max_itemset_size": 3,
-        "runtime_s": 6.245,
-        "peak_memory_mb": 56.5
+        "runtime_s": 6.277,
+        "peak_memory_mb": 47.7,
+        "rules_found": 221
+      }
+    }
+  },
+  "significance": {
+    "repeats": 5,
+    "runtime_mean_std_s": {
+      "apriori": [
+        6.659,
+        0.193
+      ],
+      "fpgrowth": [
+        13.768,
+        0.049
+      ],
+      "eclat": [
+        2.596,
+        0.204
+      ]
+    },
+    "runtimes_s": {
+      "apriori": [
+        6.451,
+        6.454,
+        6.861,
+        6.769,
+        6.761
+      ],
+      "fpgrowth": [
+        13.736,
+        13.734,
+        13.768,
+        13.853,
+        13.75
+      ],
+      "eclat": [
+        2.808,
+        2.448,
+        2.45,
+        2.445,
+        2.831
+      ]
+    },
+    "paired_t_tests": {
+      "apriori vs fpgrowth": {
+        "t": -93.33,
+        "p_value": 7.9e-08,
+        "significant_p_lt_0.05": true
+      },
+      "apriori vs eclat": {
+        "t": 29.22,
+        "p_value": 8.16e-06,
+        "significant_p_lt_0.05": true
+      },
+      "fpgrowth vs eclat": {
+        "t": 108.11,
+        "p_value": 4.39e-08,
+        "significant_p_lt_0.05": true
       }
     }
   }

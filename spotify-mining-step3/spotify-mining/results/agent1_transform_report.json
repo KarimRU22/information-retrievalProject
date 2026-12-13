@@ -1,7 +1,38 @@
 {
-  "rows": 1328448,
+  "before": {
+    "records": 20000,
+    "record_type": "playlist (nested JSON)",
+    "playlist_features": 9,
+    "track_features_per_nested_track": 8
+  },
+  "after": {
+    "records": 1328448,
+    "record_type": "playlist-track row",
+    "features": 10,
+    "columns": [
+      "pid",
+      "num_followers",
+      "playlist_name",
+      "pos",
+      "track_uri",
+      "track_name",
+      "artist_uri",
+      "artist_name",
+      "album_uri",
+      "duration_ms"
+    ],
+    "missing_values": {}
+  },
   "playlists": 20000,
   "unique_tracks": 263258,
   "unique_artists": 50402,
-  "n_playlists_requested": 20000
+  "n_playlists_requested": 20000,
+  "tool_runtime_s": 7.864,
+  "user_parameters_used": {
+    "n_playlists": 20000,
+    "level": "artist",
+    "min_support": 0.05,
+    "min_confidence": 0.3,
+    "min_lift": 1.0
+  }
 }

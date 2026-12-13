@@ -1,34 +1,36 @@
 # Mining Spotify Playlists with Association Rules (BLM3120)
 
+A multi-agent (smolagents) application: a main agent and 6 task agents run a
+data-science workflow on the Spotify Million Playlist Dataset and compare
+Apriori, FP-Growth and Eclat.
+
 ## Setup (once)
 ```
 python -m venv .venv
-.venv\Scripts\activate        # Windows  (Linux/Mac: source .venv/bin/activate)
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+ollama pull qwen2.5:7b               # local LLM, served on http://localhost:11434
 ```
+Copy the `mpd.slice.*.json` files into `data/raw/`. The MPD is for academic,
+non-commercial use: `data/` is in `.gitignore`.
 
-## Step 1: data sample
-1. Copy the `mpd.slice.*.json` files into `data/raw/`.
-2. Run `python src/sample_data.py` (20,000 playlists, seed 42).
-   Bigger sample: `python src/sample_data.py --n 50000`.
-3. Output: `data/sample/playlists.jsonl` and `results/sample_stats.json`.
+## Run
+| What | Command |
+|---|---|
+| GUI (3 screens) | `streamlit run app/main.py` |
+| Agents from the terminal (asks approvals with y/N, then follow-ups) | `python src/agents.py "your request"` |
+| Performance analysis (sizes, min_support, outliers, significance) | `python src/experiments.py` |
+| Save all charts to `report/figures/` | `python src/plots.py` |
 
-The MPD is for academic, non-commercial use: never commit `data/` to a public repo
-(it's already in `.gitignore`).
-
-## Folders
-- `src/`      pipeline code (data tools, algorithms, agents)
-- `app/`      Streamlit GUI
-- `results/`  stats, rules, charts, LLM logs
-- `report/`   report drafts and figures
-
-## Step 2: preprocessing (transformation, filtering, transactions, outliers)
-`python src/preprocess.py`
-Writes `data/processed/tx_{track,artist}_{raw,clean}.pkl` (raw = without outlier
-removal, clean = with) and `results/preprocess_report.json`.
-
-## Step 3: the three algorithms
-`python src/algorithms.py artist 0.05`   (level, min_support)
-`python src/algorithms.py track 0.01`
-Prints runtime / peak memory per algorithm, checks all three find identical
-itemsets, and shows the top rules by lift.
+## Files
+- `src/config.py` paths, seed, sample size
+- `src/sample_data.py` step 1: reproducible random sample of playlists
+- `src/preprocess.py` step 2: transform, filter, split, transactions, outliers
+- `src/algorithms.py` step 3: Apriori, FP-Growth, Eclat, rules, hold-out check
+- `src/tools.py` the agents' tools (one or two per task agent)
+- `src/agents.py` step 4: main agent + 6 task agents, logging, approvals
+- `src/experiments.py`, `src/plots.py` step 5: performance analysis and charts
+- `app/main.py`, `app/controller.py` Streamlit GUI
+- `results/` agent reports (`agent*_report.json`), `llm_log.jsonl` (every LLM call),
+  `messages_log.jsonl` (start messages and reports), `final_summary.md`, `experiments.json`
+- The report (`report/report.tex`, built with pdflatex) is in the zip we submitted, not in this repo.

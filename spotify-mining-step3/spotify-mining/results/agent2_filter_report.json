@@ -1,11 +1,20 @@
 {
   "rows_before": 1328448,
   "rows_after": 1310676,
-  "missing_id_rows": 0,
+  "invalid_rows_missing_id": 0,
   "duplicate_track_rows": 17772,
-  "empty_or_invalid_playlists": 0,
+  "irrelevant_playlists_under_2_tracks": 0,
+  "playlists_before": 20000,
   "playlists_after": 20000,
   "train_playlists": 17000,
   "test_playlists": 3000,
-  "test_fraction": 0.15
+  "test_fraction": 0.15,
+  "tool_runtime_s": 6.168,
+  "user_parameters_used": {
+    "n_playlists": 20000,
+    "level": "artist",
+    "min_support": 0.05,
+    "min_confidence": 0.3,
+    "min_lift": 1.0
+  }
 }

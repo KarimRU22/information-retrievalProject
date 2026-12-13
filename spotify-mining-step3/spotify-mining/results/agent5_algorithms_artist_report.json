@@ -1,39 +1,49 @@
 {
   "level": "artist",
-  "min_support": 0.05,
+  "min_support": 0.03,
   "min_confidence": 0.3,
   "min_lift": 1.0,
+  "transactions": 16097,
+  "outlier_removal_applied": true,
   "per_algorithm": {
     "apriori": {
       "algorithm": "apriori",
-      "min_support": 0.05,
+      "min_support": 0.03,
       "transactions": 16097,
-      "frequent_itemsets": 80,
-      "max_itemset_size": 2,
-      "runtime_s": 6.433,
-      "peak_memory_mb": 30.4,
-      "rules_found": 32
+      "frequent_itemsets": 388,
+      "max_itemset_size": 4,
+      "runtime_s": 7.521,
+      "peak_memory_mb": 30.3,
+      "rules_found": 489
     },
     "fpgrowth": {
       "algorithm": "fpgrowth",
-      "min_support": 0.05,
+      "min_support": 0.03,
       "transactions": 16097,
-      "frequent_itemsets": 80,
-      "max_itemset_size": 2,
-      "runtime_s": 13.729,
-      "peak_memory_mb": 173.2,
-      "rules_found": 32
+      "frequent_itemsets": 388,
+      "max_itemset_size": 4,
+      "runtime_s": 19.138,
+      "peak_memory_mb": 173.3,
+      "rules_found": 489
     },
     "eclat": {
       "algorithm": "eclat",
-      "min_support": 0.05,
+      "min_support": 0.03,
       "transactions": 16097,
-      "frequent_itemsets": 80,
-      "max_itemset_size": 2,
-      "runtime_s": 2.456,
-      "peak_memory_mb": 31.2,
-      "rules_found": 32
+      "frequent_itemsets": 388,
+      "max_itemset_size": 4,
+      "runtime_s": 2.882,
+      "peak_memory_mb": 31.3,
+      "rules_found": 489
     }
   },
-  "same_itemsets_all_three": true
+  "same_itemsets_all_three": true,
+  "tool_runtime_s": 29.75,
+  "user_parameters_used": {
+    "n_playlists": 20000,
+    "level": "artist",
+    "min_support": 0.03,
+    "min_confidence": 0.3,
+    "min_lift": 1.0
+  }
 }

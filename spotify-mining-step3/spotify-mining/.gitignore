@@ -2,3 +2,6 @@ data/
 __pycache__/
 *.pyc
 .env
+
+# report goes in the submission zip, not in the repo
+report/

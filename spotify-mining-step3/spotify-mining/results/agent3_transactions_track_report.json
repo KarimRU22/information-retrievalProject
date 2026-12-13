@@ -1,19 +1,28 @@
 {
   "level": "track",
+  "item_type": "Spotify track URI",
   "train": {
     "level": "track",
-    "transactions": 16000,
-    "unique_items": 227960,
-    "avg_items": 65.74,
+    "transactions": 17000,
+    "unique_items": 237592,
+    "avg_items": 65.76,
     "median_items": 49.0,
     "max_items": 250
   },
   "test": {
     "level": "track",
-    "transactions": 4000,
-    "unique_items": 93365,
-    "avg_items": 64.71,
-    "median_items": 48.0,
+    "transactions": 3000,
+    "unique_items": 75856,
+    "avg_items": 64.25,
+    "median_items": 47.0,
     "max_items": 249
+  },
+  "tool_runtime_s": 3.15,
+  "user_parameters_used": {
+    "n_playlists": 20000,
+    "level": "track",
+    "min_support": 0.01,
+    "min_confidence": 0.3,
+    "min_lift": 1.0
   }
 }

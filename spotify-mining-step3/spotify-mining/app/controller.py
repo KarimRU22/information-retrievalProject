@@ -29,7 +29,6 @@ class WorkflowController:
     def _approval_cb(self, question: str) -> bool:
         self.pending_approval = question
         self._approval_event.clear()
-        self.events.put({"type": "approval_request", "question": question})
         self._approval_event.wait()
         self.pending_approval = None
         return self._approval_answer
@@ -38,7 +37,7 @@ class WorkflowController:
         self._approval_answer = approved
         self._approval_event.set()
 
-    def start(self, request: str):
+    def start(self, request: str, params: dict | None = None, follow_up: bool = False):
         if self.running:
             return
         agents.progress_callback = self._progress_cb
@@ -48,9 +47,9 @@ class WorkflowController:
 
         def _run():
             try:
-                self.result = agents.run_workflow(request)
+                self.result = agents.run_workflow(request, params=params, follow_up=follow_up)
             except Exception as exc:  # surface to the UI instead of dying silently
-                self.result = {"final_answer": f"ERROR: {exc}", "llm_log": []}
+                self.result = {"final_answer": f"ERROR: {exc}"}
             finally:
                 self.running = False
                 self.events.put({"type": "done"})
